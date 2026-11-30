@@ -2,7 +2,7 @@
    Presentation lives in app.js; this file is data only, so games can be added
    (or moved to a CMS / JSON feed) without touching layout code.
    NARRATIVES: classification, headline, story, taglines and creative direction come from js/narratives.js (owner copy).
-   `art` = asset filename stem when it differs from the slug (WASHED UP still uses the dirty-laundry artwork files).
+   `art` = optional asset filename stem when it differs from the slug.
    ARTWORK SWAP: each game's `cover` is null -> the site uses assets/games/<slug>_480w.webp
    and <slug>_960w.webp. To use new art, either overwrite those two files (same names),
    or set cover: 'assets/games/final/<file>.png' (any proportion - it is fitted to a 3:4 slot).
@@ -79,7 +79,8 @@ window.WG = {
       demo: false,
     },
     {
-      slug: 'washed-up', art: 'dirty-laundry', artTitle: 'DIRTY LAUNDRY', band: '#0B4F45', cover: null, lot: '005', title: 'WASHED UP', status: 'concept', alt: true,
+      // WASHED UP: retitled cover (washed-up_*.webp). The earlier concept still shows the old working title, so alt is off.
+      slug: 'washed-up', band: '#0B4F45', cover: null, lot: '005', title: 'WASHED UP', status: 'concept', alt: false,
       theme: 'Crime comedy', world: 'A laundromat that is somehow always busy and never has customers',
       palette: ['#0F6B5C', '#E84FA8', '#9BC66A'],
       short: 'Open 24 hours. Nobody has ever seen a customer.',
