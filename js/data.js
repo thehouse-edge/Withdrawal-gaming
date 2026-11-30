@@ -84,7 +84,7 @@ window.WG = {
       theme: 'Crime comedy', world: 'A laundromat that is somehow always busy and never has customers',
       palette: ['#0F6B5C', '#E84FA8', '#9BC66A'],
       short: 'Open 24 hours. Nobody has ever seen a customer.',
-      description: 'Sal runs a laundromat with spotless machines, a neon sign and suspiciously excellent cash flow. The socks are on the line, the bubbles are everywhere and the money is somehow always clean. DIRTY LAUNDRY is a crime comedy about a business that looks good on paper and nowhere else.',
+      description: 'Sal runs a laundromat with spotless machines, a neon sign and suspiciously excellent cash flow. The socks are on the line, the bubbles are everywhere and the money is somehow always clean. WASHED UP is a crime comedy about a business that looks good on paper and nowhere else.',
       characters: [
         ['Sal', 'Black beanie, pencil moustache, gold tooth, a smile that says "receipts available on request". Fanning out a stack of notes that did not come from the coin slot.'],
       ],
