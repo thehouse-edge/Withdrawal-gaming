@@ -82,5 +82,12 @@ for m in re.finditer(r'\*\*(.+?)\*\*\n```\n(.*?)```', sec(18), re.S):
         if l.startswith(' '): rec['rows'][-1][1] += ' ' + inline(l.strip()); continue
         k, v = l.split(':', 1); rec['rows'].append([inline(k.strip()), inline(v.strip())])
     C['records'][m.group(1).strip()] = rec
+# Owner rename (Final Game Narratives directive): DIRTY LAUNDRY is now WASHED UP. Applied to published text values.
+def rename(o):
+    if isinstance(o, str): return o.replace('DIRTY LAUNDRY', 'WASHED UP')
+    if isinstance(o, list): return [rename(x) for x in o]
+    if isinstance(o, dict): return {k: rename(v) for k, v in o.items()}
+    return o
+C = rename(C)
 open(OUT, 'w', encoding='utf-8').write('/* GENERATED from WEBSITE-COPY.md (Brand Bible V1.4.3, D19) by tools/copy2js.py.\n   Exact owner-supplied copy. Do not edit by hand: change the source and regenerate. */\nwindow.WG_COPY = ' + json.dumps(C, ensure_ascii=False, indent=1) + ';\n')
 print({k: (len(v) if hasattr(v, '__len__') else v) for k, v in C.items()})

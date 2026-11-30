@@ -27,7 +27,7 @@ window.WG_COPY = {
    "Formulation decides what an idea is. Packaging decides what it looks like. Labelling decides what can honestly be said about it, which is usually less than Packaging hoped. Quality Control does not do jokes. Quality Control checks the numbers, and when Quality Control says a figure is not ready, the figure waits. Everyone else waits with it.",
    "Somewhere in the building lives a two-tone capsule in white sneakers. Its file says: Qualifications, none documented. Employment status, somehow still employed. It was found on a sheet of labels one morning and has refused to leave. Nobody remembers ordering it.",
    "That is the building. It does not exist. If it did, it would be a licensing nightmare.",
-   "Withdrawal Gaming is an independent slot game development studio. We are developing six original titles: SINNERS, SNIFFERS, DOOM SCROLL, MID-LIFE CRISIS, DIRTY LAUNDRY and CULT CLASSIC. All are concepts or in development. None has been released, approved or made available to play, and no release date has been announced.",
+   "Withdrawal Gaming is an independent slot game development studio. We are developing six original titles: SINNERS, SNIFFERS, DOOM SCROLL, MID-LIFE CRISIS, WASHED UP and CULT CLASSIC. All are concepts or in development. None has been released, approved or made available to play, and no release date has been announced.",
    "We are not a casino. We do not accept wagers, hold player accounts or offer real-money gambling on our website. We hold no gambling licence and claim no certification, award or partnership. Technical specifications, including RTP and maximum win, are published only when they are verified in approved game documentation.",
    "Our games are for adults only. Gambling should be entertainment. If it stops being fun, stop. Help is available from the organisations listed on our responsible gaming page.",
    "We dress like a pharmaceutical leaflet because official packaging speaks with total confidence and tells you almost nothing. We borrowed the confidence. We kept the information. So we print what is in the box on the box. We label fiction as fiction. We keep jokes away from the pages where people need plain facts.",
@@ -424,7 +424,7 @@ window.WG_COPY = {
    ]
   },
   "DIRTY LAUNDRY": {
-   "title": "PRODUCT RECORD · WG-005 · DIRTY LAUNDRY",
+   "title": "PRODUCT RECORD · WG-005 · WASHED UP",
    "tag": "FICTION",
    "rows": [
     [

@@ -463,3 +463,16 @@ main { animation: enter .5s var(--ease) both; }
 
 /* V2.2: owner's longer Stake label - wraps to two tidy lines on phones instead of crowding the logo */
 @media (max-width: 600px) { header.site .end .stake { white-space: normal; text-wrap: balance; max-width: 182px; min-height: 44px; padding: 6px 10px 6px 12px; font-size: 11px; line-height: 1.2; letter-spacing: .05em; text-align: left; } }
+
+/* ---------- V2.2 final narratives: story-led release sheets (existing tokens only) ---------- */
+.story p { font-size: clamp(17px, 1.3vw, 19px); line-height: 1.55; margin: 0 0 1.05em; max-width: 60ch; }
+.lead-story p:first-child { font-size: clamp(20px, 1.75vw, 25px); line-height: 1.42; letter-spacing: -.005em; }
+.lead-story p:last-child { font-weight: 700; }
+.spot .story p { font-size: 18px; max-width: 56ch; }
+.spot .story p:last-child { font-weight: 700; }
+.rtl { font: 400 clamp(28px, 3vw, 46px)/1.04 var(--cond); text-transform: uppercase; letter-spacing: .005em; margin: 34px 0 6px; padding-top: 22px; background: radial-gradient(circle, var(--ink) 2.2px, transparent 2.7px) 0 0 / 12px 6px repeat-x; max-width: 22ch; }
+.rtl span { display: block; } .rtl span + span { font-size: .56em; margin-top: 10px; color: var(--ink2); }
+.support { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 6px; }
+.support li { font: 400 clamp(17px, 1.5vw, 21px)/1.15 var(--cond); text-transform: uppercase; letter-spacing: .02em; }
+.support li::before { content: '— '; color: var(--ink2); }
+.rhead .crumb span:last-child { opacity: .9; }
