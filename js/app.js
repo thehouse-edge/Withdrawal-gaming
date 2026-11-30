@@ -13,7 +13,7 @@
   const WORDMARK = $('#wm-src').innerHTML;
   const STAKE = C.providerUrl || C.stakeUrl;
   const ARROW = '<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4.5 3H9v4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>';
-  const stakeBtn = (label = 'Play on Stake', cls = '') => `<a class="stake ${cls}" href="${esc(STAKE)}" target="_blank" rel="noopener noreferrer" aria-label="${label} (opens stake.com in a new tab; Withdrawal Gaming releases are not available yet)">${label}${ARROW}</a>`;
+  const stakeBtn = (label = 'Intended for Stake — coming soon', cls = '') => `<a class="stake ${cls}" href="${esc(STAKE)}" target="_blank" rel="noopener noreferrer" aria-label="${label} (opens stake.com in a new tab; Withdrawal Gaming releases are not available yet and have not been submitted or approved)">${label}${ARROW}</a>`;
   let capsulePlayed = false; // once per page load: refresh replays, internal navigation does not
 
   /* artwork: one function decides which file a cover uses (see data.js ARTWORK SWAP) */
@@ -41,7 +41,7 @@
     <div class="tag"><span class="mono">${code(g)}</span><h3>${g.title}</h3>${stamp(g.status)}<p>${esc(g.short)}</p></div></a>`;
   const specRows = g => {
     const s = g.specs;
-    return [['Grid', s.grid], ['RTP', s.rtp], ['Volatility', s.volatility], ['Maximum win', s.maxWin], ['Bonus features', s.features], ['Release date', s.release, 'Not announced'], ['Devices', s.devices], ['Availability', 'Planned: Only on Stake, subject to platform approval'], ['Demo', g.demo ? 'Available' : null, 'Not available yet']]
+    return [['Grid', s.grid], ['RTP', s.rtp], ['Volatility', s.volatility], ['Maximum win', s.maxWin], ['Bonus features', s.features], ['Release date', s.release, 'Not announced'], ['Devices', s.devices], ['Availability', 'Intended: Stake, subject to platform approval'], ['Demo', g.demo ? 'Available' : null, 'Not available yet']]
       .map(([k, v, t]) => `<tr><th scope="row">${k}</th><td>${tbc(v, t)}</td></tr>`).join('');
   };
   const pil = g => `<div class="pil"><div class="ph"><span>Product information · ${code(g)}</span><span>${STATUS[g.status][0]}</span></div>
@@ -60,15 +60,15 @@
   /* exclusive distribution: replaces trade/partner sections (V2.1) */
   const script = () => `<div class="script"><div class="ph"><span>Rx · Dispense as written</span><span>WG-02</span></div>
     <table><caption class="sr">Distribution label</caption>
-      <tr><th scope="row">Platform</th><td>Stake</td></tr><tr><th scope="row">Channel</th><td>Stake Engine</td></tr>
-      <tr><th scope="row">Model</th><td>Only on Stake</td></tr><tr><th scope="row">Substitution</th><td>Not permitted</td></tr>
-      <tr><th scope="row">Status</th><td>In development. Not yet approved or released</td></tr></table>
+      <tr><th scope="row">Platform</th><td>Stake (intended)</td></tr><tr><th scope="row">Channel</th><td>Stake Engine (intended)</td></tr>
+      <tr><th scope="row">Model</th><td>Exclusive distribution (intended)</td></tr><tr><th scope="row">Substitution</th><td>Not permitted</td></tr>
+      <tr><th scope="row">Status</th><td>In development. Not yet submitted or approved</td></tr></table>
     <div class="pf"><span>No generic substitute.</span>${barcode('WG-ONLY-ON-STAKE')}</div></div>`;
   const only = () => `<section class="only" aria-labelledby="only-h"><div class="wrap">
-      <div class="rv"><p class="code">Distribution · Single source</p><h2 id="only-h">Exclusively.<br>On Stake.</h2>
-        <p class="sub">One studio. One platform. No unnecessary prescriptions.</p>
-        <p>Our games are being developed for exclusive distribution on Stake through Stake Engine, under the Only on Stake model. One lobby, one community, one place to find them. No aggregators, no generic substitutes.</p></div>
-      <div class="rv">${script()}<div class="cta">${stakeBtn('Visit Stake', 'lg')}<p>Our games are not on Stake yet. Stake is.</p></div></div>
+      <div class="rv"><p class="code">Distribution · Single source</p><h2 id="only-h">Exclusively.<br>On Stake.<br>Eventually, if approved.</h2>
+        <p class="sub">Status: intended distribution. Not yet submitted or approved.</p>
+        <p>Our games are being developed for exclusive distribution on Stake through Stake Engine, subject to platform approval. One lobby, one community, one place to find them. No aggregators, no generic substitutes.</p></div>
+      <div class="rv">${script()}<div class="cta">${stakeBtn('Intended for Stake — coming soon', 'lg')}<p>Our games are not on Stake yet. Nothing has been submitted or approved.</p></div></div>
     </div><p class="wrap fine">Withdrawal Gaming is an independent studio. Our games have not yet been approved or released. Stake and Stake Engine are trademarks of their respective owners; no endorsement, approval or placement is implied or guaranteed.</p></section>`;
   function capsuleVideo() {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, still = reduce || capsulePlayed;
@@ -82,12 +82,12 @@
     return `
     <section class="hero" aria-labelledby="hero-h">
       <div class="wrap">
-        <div class="meta" aria-label="Studio facts"><span>Batch WG-02</span><span>Six releases in the lab</span><span>Only on Stake · planned</span><span>18+ only</span></div>
+        <div class="meta" aria-label="Studio facts"><span>Batch WG-02</span><span>Six releases in the lab</span><span>Intended for Stake</span><span>18+ only</span></div>
         <div class="body">
           <div>
             <h1 id="hero-h"><span class="ln"><span>Not as</span></span><span class="ln"><span>prescribed<span class="stop">.</span></span></span></h1>
-            <p class="lede">An independent studio making slot games with characters, plots and a questionable sense of humour. Labelled honestly. Developed for exclusive release on Stake.</p>
-            <div class="ctas"><a class="btn solid" href="#games">The collection</a><a class="btn" href="#only-on-stake">Only on Stake</a></div>
+            <p class="lede">An independent studio making slot games with characters, plots and a questionable sense of humour. Labelled honestly. Intended for exclusive release on Stake, subject to platform approval.</p>
+            <div class="ctas"><a class="btn solid" href="#games">The collection</a><a class="btn" href="#only-on-stake">Only on Stake (intended)</a></div>
           </div>
           <div class="stage">
             <div class="capsule">
@@ -107,7 +107,7 @@
       <span class="vert" aria-hidden="true">Side effects may vary</span>
       <div class="wrap signoff" aria-hidden="true">${WORDMARK}</div>
     </section>
-    ${tape(['Side effects may vary', 'Six releases in the lab', 'Only on Stake', '18+', 'Not as prescribed', 'Characters first'])}
+    ${tape(['Side effects may vary', 'Six releases in the lab', 'Intended for Stake', '18+', 'Not as prescribed', 'Characters first'])}
 
     <section class="wrap" aria-labelledby="col-h">
       ${opener('Catalogue · WG-001 to WG-006', '<span id="col-h">The collection</span>', 'Games', 'Six original releases, each with its own world and cast. All are concepts or in development: nothing here is live or available to play.', '<p style="margin-top:14px"><a class="link" href="#games">Filter the full collection</a></p>')}
@@ -129,7 +129,7 @@
     </section>
 
     <section class="wrap" aria-labelledby="lab-h">
-      ${opener('Development ledger', '<span id="lab-h">In the lab</span>', 'Coming soon', 'Where every release stands. Dates appear when they are real, not before.')}
+      ${opener('Development ledger', '<span id="lab-h">In the lab</span>', 'In development', 'Where every release stands. Dates appear when they are real, not before.')}
       ${ledger(D.games, false)}
     </section>
 
@@ -141,7 +141,7 @@
           <div class="cols">
             <p>Most lobbies run on gold coins, gemstones and the same three ancient gods. We would rather draw a detective bloodhound, a laundromat with excellent cash flow and a man in a red convertible finding himself.</p>
             <p>Every release starts as a premise you could pitch as a cartoon. Mechanics come next, and they have to earn their place. Nothing goes public until it is verified.</p>
-            <p>We are a game studio, not a casino. We develop games for exclusive release on Stake; we do not accept wagers or hold player accounts.</p>
+            <p>We are a game studio, not a casino. We develop games intended for exclusive release on Stake, subject to platform approval; we do not accept wagers or hold player accounts.</p>
           </div>
           <p style="margin-top:10px"><a class="link" href="#studio">Read the full formula</a></p>
         </div>
@@ -218,7 +218,7 @@
         <aside class="side">
           <h2 style="margin-top:0"><span class="mono">04</span>Product information</h2>
           ${pil(g)}
-          <p>${g.demo ? 'A free-play demo is available.' : 'No public demo yet.'} ${g.title} is being developed for exclusive release on Stake, subject to platform approval. It is not available yet.</p>
+          <p>${g.demo ? 'A free-play demo is available.' : 'No public demo yet.'} ${g.title} is intended for exclusive release on Stake, subject to platform approval. It is not available.</p>
           <a class="btn" href="#only-on-stake">How our games are distributed</a>
         </aside>
       </div>
@@ -235,7 +235,7 @@
         <h2>How we work</h2>
         <ul><li><b>Characters first.</b> If the cast is not funny without the reels, the reels will not save it.</li><li><b>Readable at lobby size.</b> Every cover is designed to work as a phone thumbnail.</li><li><b>Honest labels.</b> No RTP, maximum win or release date goes public until it is verified.</li><li><b>Satire with limits.</b> The jokes are aimed at our characters and their worlds, never at players, and we never present gambling as a solution to anything.</li></ul>
         <h2>Where we are</h2>
-        <p>We are a new studio. Our six releases are concepts or in development, and are planned for exclusive release on Stake. We have no released games, awards or certifications to report, and we will not pretend otherwise.</p>
+        <p>We are a new studio. Our six releases are concepts or in development, and are intended for exclusive release on Stake, subject to platform approval. We have no released games, awards or certifications to report, and we will not pretend otherwise.</p>
       </div>
       <div class="sheet in">
         <div class="sh"><span>Studio vs operator</span><span>Fact sheet</span></div>
@@ -249,8 +249,8 @@
     </section>
     <section class="wrap" style="padding-top:clamp(80px,10vw,140px)">${faq()}</section>`;
 
-  V['coming-soon'] = () => head('Coming soon · Development ledger', 'In the lab', 'Development status for every release. Dates appear when they are real, not before.') + `<section class="wrap sec">${ledger(D.games)}</section>`;
-  V.updates = () => head('News · Clinical notes', 'Side effects', 'Studio announcements, development notes and behind-the-scenes. Drafts are marked as drafts.') + `<section class="wrap sec">${index(D.posts)}</section>`;
+  V['coming-soon'] = () => head('In development · Development ledger', 'In the lab', 'Development status for every release. Dates appear when they are real, not before.') + `<section class="wrap sec">${ledger(D.games)}</section>`;
+  V.updates = () => head('News · Clinical notes', 'Side effects', 'Studio announcements, development notes and behind-the-scenes. Clinical notes: development updates, written up as case notes. Observed, recorded, occasionally confessed. Drafts are marked as drafts.') + `<section class="wrap sec">${index(D.posts)}</section>`;
   V.update = slug => {
     const p = D.posts.find(x => x.slug === slug); if (!p) return null;
     return head(`Side effects · ${p.kind}`, esc(p.title), esc(p.dek)) + `<section class="wrap sec prose"><div class="draft"><span class="stamp tbd">Draft</span><span>Publication date to be confirmed. Copy subject to owner approval.</span></div>${p.body.map(b => `<p>${esc(b)}</p>`).join('')}<p style="margin-top:30px"><a class="btn sm" href="#updates">All side effects</a></p></section>`;
@@ -270,18 +270,18 @@
     </form>`;
   }
 
-  V['only-on-stake'] = () => head('Distribution · Single source', 'Only on Stake', 'One studio. One platform. No unnecessary prescriptions.') + `
+  V['only-on-stake'] = () => head('Distribution · Single source', 'Only on Stake (intended)', 'One studio. One intended platform. No unnecessary prescriptions.') + `
     <section class="wrap sec two">
       <div class="prose">
         <h2>Our distribution, plainly</h2>
-        <p>Withdrawal Gaming intends to distribute its games exclusively through Stake Engine, for release on Stake under the Only on Stake model. We are not seeking other casino operators, aggregators or third-party distribution.</p>
+        <p>Withdrawal Gaming intends to distribute its games exclusively through Stake Engine, for release on Stake, subject to platform approval. Nothing has been submitted or approved yet. We are not seeking other casino operators, aggregators or third-party distribution.</p>
         <h2>Why one platform</h2>
-        <p>We would rather build for one lobby and one community than spread our releases thin. The Only on Stake model is designed around exclusive distribution within the Stake ecosystem, which is where we want our games to live.</p>
+        <p>We would rather build for one lobby and one community than spread our releases thin. That is why we intend to release exclusively on Stake, via Stake Engine, subject to platform approval.</p>
         <h2>Current status</h2>
         <p>Every Withdrawal Gaming release is a concept or in development. No game has been submitted, approved or released on Stake yet, and no promotion or placement is guaranteed. When a release goes live, its release sheet will say so.</p>
         <p class="small">Stake and Stake Engine are trademarks of their respective owners. No endorsement is implied.</p>
       </div>
-      <div>${script()}<div class="cta" style="margin-top:22px">${stakeBtn('Visit Stake', 'lg')}<p class="small" style="margin:12px 0 0">Opens stake.com in a new tab. Our games are not available there yet.</p></div>
+      <div>${script()}<div class="cta" style="margin-top:22px">${stakeBtn('Intended for Stake — coming soon', 'lg')}<p class="small" style="margin:12px 0 0">Opens stake.com in a new tab. Our games are not available there yet.</p></div>
         <p style="margin-top:34px">Other business, media or technical questions? <a class="link" href="#contact">Contact the studio</a>.</p></div>
     </section>`;
 
@@ -318,7 +318,7 @@
   }
 
   /* ---------------- router ---------------- */
-  const TITLES = { home: 'Withdrawal Gaming · Not as prescribed.', games: 'The collection', studio: 'The formula', 'coming-soon': 'In the lab', updates: 'Side effects', 'only-on-stake': 'Only on Stake', contact: 'Contact' };
+  const TITLES = { home: 'Withdrawal Gaming · Not as prescribed.', games: 'The collection', studio: 'The formula', 'coming-soon': 'In the lab', updates: 'Side effects', 'only-on-stake': 'Only on Stake (intended)', contact: 'Contact' };
   const NAV = { games: 'games', game: 'games', studio: 'studio', 'coming-soon': 'coming-soon', updates: 'updates', update: 'updates', contact: 'contact' };
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
@@ -331,7 +331,7 @@
     main.innerHTML = html;
     const g = key === 'game' && D.games.find(x => x.slug === arg), p = key === 'update' && D.posts.find(x => x.slug === arg);
     document.title = g ? `${g.title} · ${code(g)} · Withdrawal Gaming` : p ? `${p.title} · Withdrawal Gaming` : window.WG_LEGAL[key] ? `${window.WG_LEGAL[key].title.replace(/\.$/, '')} · Withdrawal Gaming` : key === 'home' ? TITLES.home : `${TITLES[key] || 'Not found'} · Withdrawal Gaming`;
-    $('meta[name=description]').setAttribute('content', g ? `${g.title} (${code(g)}): ${g.short} A ${STATUS[g.status][0].toLowerCase()} slot release from Withdrawal Gaming.` : 'Withdrawal Gaming is an independent slot game studio making character-led, satirical games for licensed operators.');
+    $('meta[name=description]').setAttribute('content', g ? `${g.title} (${code(g)}): ${g.short} A ${STATUS[g.status][0].toLowerCase()} slot release from Withdrawal Gaming.` : 'Withdrawal Gaming is an independent studio making character-led, satirical slot games, intended for exclusive release on Stake via Stake Engine.');
     $$('nav.main a').forEach(a => a.removeAttribute('aria-current'));
     const nk = NAV[key]; if (nk) $(`nav.main a[href="#${nk}"]`)?.setAttribute('aria-current', 'page');
     $('nav.main').classList.remove('open'); $('.menu-toggle').setAttribute('aria-expanded', 'false');
@@ -394,7 +394,7 @@
   const co = ['legalName', 'regNumber', 'address', 'jurisdiction'].map(k => C.company[k]).filter(Boolean);
   $('#co').textContent = co.length ? co.join(', ') : 'registered name, number, address and jurisdiction to be confirmed.';
   $('#yr').textContent = new Date().getFullYear();
-  { const a = $('#play-stake'); a.href = STAKE; a.setAttribute('aria-label', 'Play on Stake (opens stake.com in a new tab; Withdrawal Gaming releases are not available yet)'); }
+  { const a = $('#play-stake'); a.href = STAKE; a.setAttribute('aria-label', 'Intended for Stake — coming soon (opens stake.com in a new tab; Withdrawal Gaming releases are not available yet and have not been submitted or approved)'); }
   $('#foot-bc').innerHTML = barcode('WITHDRAWAL-GAMING');
   addEventListener('hashchange', route);
   route();
