@@ -29,9 +29,9 @@ window.WG = {
       demo: false,
     },
     {
-      slug: 'sinners', band: '#7A1216', cover: null, lot: '001', title: 'SINNERS', status: 'in-development', featured: true, alt: true,
+      slug: 'sinners', band: '#111D38', cover: null, lot: '001', title: 'SINNERS', status: 'in-development', featured: true, alt: true,
       theme: 'Religious satire', world: 'Candlelit gothic cathedral, stained glass, heaven and hell sharing a pew',
-      palette: ['#9E1A1A', '#E8B53A', '#F3E2C0'],
+      palette: ['#111D38', '#294477', '#292342', '#FFB632', '#F4E9DF', '#0C0B12'],
       taglines: ['REPENT. SIN. WIN.', 'FORGIVE ME FATHER, FOR I HAVE SPUN.'],
       short: 'Heaven and hell share a pew. Neither is behaving.',
       description: 'A saviour in sunglasses who is clearly off duty, a devil in a gold chain who has done this before, and one golden apple everybody pretends not to want. SINNERS is our flagship: a candlelit cathedral comedy about temptation, where the halo and the horns finally get the same screen time.',
@@ -67,7 +67,7 @@ window.WG = {
     },
     {
       // Provisional artwork and copy, replaceable at any time. Website presentation only: no design, mechanics or production sign-off.
-      slug: 'pig-business', band: '#284746', cover: null, lot: '005', title: 'PIG BUSINESS', status: 'concept', alt: false,
+      slug: 'pig-business', band: '#5A1440', cover: null, lot: '005', title: 'PIG BUSINESS', status: 'concept', alt: false,
       theme: 'Property Development / Dark Fairy-Tale Satire', world: null, palette: [], short: null,
       description: 'Three corrupt property developers. One highly negotiable building inspector. An entire city built on questionable foundations. Welcome to Pig Business.', metaDescription: true, themeOnly: true, characters: [], direction: null,
       specs: { grid: null, maxWin: null, rtp: null, volatility: null, features: null, release: null, devices: null },
@@ -96,7 +96,7 @@ window.WG = {
     { slug: 'introducing-withdrawal-gaming', kind: 'Studio announcement', title: 'Introducing Withdrawal Gaming', date: null,
       dek: 'An independent studio for slot games with characters, plots and a questionable sense of humour.',
       body: ['Withdrawal Gaming is a new independent studio building original slot games. We start with a world, a cast and a joke worth telling, and only then work out the reels.', 'Our first six titles are in concept or development. This site shows the art direction and the thinking behind each one. Technical specifications will appear only when they come from approved documentation.', 'Our games are intended for exclusive distribution on Stake through Stake Engine. They can only appear there if and when they are approved.'] },
-    { slug: 'sinners-development-update', kind: 'Clinical notes', title: 'SINNERS: notes from the confessional', date: null,
+    { slug: 'sinners-development-update', kind: 'Studio notes', title: 'SINNERS: notes from the confessional', date: null,
       dek: 'Our flagship enters development. What we can share, and what we cannot yet.',
       body: ['SINNERS is our flagship concept: a 5×5 slot about temptation, with heaven and hell competing over a golden apple.', 'We are not publishing a maximum win figure. When one has been independently verified, it will appear on the release sheet.', 'RTP, volatility and features will be published once they have been independently verified. Until then, expect artwork, characters and the occasional confession.'] },
     { slug: 'why-our-games-have-a-plot', kind: 'Behind the scenes', title: 'Why our games have a plot', date: null,

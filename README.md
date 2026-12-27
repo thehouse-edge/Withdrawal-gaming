@@ -49,3 +49,8 @@ To restore one, set Pages to deploy from that branch, or reset `main` to its com
 
 ## Artwork masters
 `artwork-masters/` holds the supplied SNIFFERS, BRAINDEAD, PIG BUSINESS and FALSE PROFITS illustrations with the lettering area removed, so titles can be reset later. Provisional artwork, replaceable at any time.
+
+## Credits
+- `js/trap.js`: figure drawn on the Hairline engine (github.com/lucasmarkes/hairline), MIT, Copyright (c) 2026 Lucas Marques.
+- `assets/fonts/grace.woff2`: Covered By Your Grace by Kimberly Geswein, SIL OFL 1.1.
+- Design review used Hallmark (MIT), Astryx (MIT) and Unslop by Damir Sokolovsky (@heydamir, github.com/heydamir/unslop, CC BY 4.0). None of them ships with the site.
