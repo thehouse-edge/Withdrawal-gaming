@@ -56,19 +56,32 @@ window.WG_NARR = {
  "pig-business": {
   "batch": "004",
   "title": "PIG BUSINESS",
-  "classification": "Property corruption",
-  "headline": "Three brothers. Zero building permits.",
+  "classification": "Corporate Corruption",
+  "headline": "THREE BROTHERS. ZERO BUILDING PERMITS.",
   "story": [
-   "Three little pigs turned their inheritance into a multimillion-dollar property empire through hard work, determination and an alarming number of building code violations.",
-   "The first builds with straw. The second builds with sticks. The third has connections in local government.",
-   "Everything was going remarkably well until the building inspector arrived.",
-   "He’s a wolf."
+   "Once upon a time, three little pigs left home with nothing but a dream, a small inheritance and absolutely no intention of complying with local building regulations.",
+   "The first built with straw. The second built with sticks. The third put everything in his wife's name.",
+   "Twenty years later, the brothers own half the city, three offshore companies and a construction business that hasn't officially made a profit since 2008.",
+   "Their developments are advertised as luxury living. Their residents describe them as structurally adventurous.",
+   "The concrete is watered down. The safety certificates are photocopied. The penthouses were sold eighteen months before anyone purchased the land.",
+   "Business was booming.",
+   "Then the Big Bad Wolf arrived.",
+   "A newly appointed building inspector with a reputation for demolishing entire developments, an exceptional sense of smell and a surprisingly flexible interpretation of the law.",
+   "Fortunately for the brothers, everyone has a price.",
+   "Unfortunately, the wolf has just increased his."
   ],
   "taglines": [
    "HUFF. PUFF. PAY UP."
   ],
-  "support": [],
-  "direction": null
+  "support": [
+   "Built different. Mostly illegally.",
+   "Premium prices. Questionable foundations.",
+   "Fully insured. Allegedly.",
+   "Completion date subject to investigation.",
+   "Structural integrity sold separately.",
+   "Everything is above board. Except the paperwork."
+  ],
+  "direction": "Property Development / Dark Fairy-Tale Satire"
  },
  "down-bros": {
   "batch": "005",

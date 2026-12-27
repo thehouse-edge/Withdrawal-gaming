@@ -18,7 +18,7 @@
 
   /* artwork: one function decides which file a cover uses (see data.js ARTWORK SWAP) */
   function cover(g, sizes = '(max-width: 900px) 46vw, 400px', eager = false, cls = '') {
-    const a = g.cover ? `src="${esc(g.cover)}"` : `src="assets/games/${art(g)}_960w.webp" srcset="assets/games/${art(g)}_480w.webp 480w, assets/games/${art(g)}_960w.webp 960w" sizes="${sizes}"`;
+    const a = g.cover ? `src="${esc(g.cover)}"` : `src="assets/games/${art(g)}_960w.webp?v=2.5" srcset="assets/games/${art(g)}_480w.webp?v=2.5 480w, assets/games/${art(g)}_960w.webp?v=2.5 960w" sizes="${sizes}"`;
     return `<img ${a} alt="${esc(altText(g))}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" ${cls ? `class="${cls}"` : ''}>`;
   }
   function barcode(str, h = 30) {
@@ -236,14 +236,14 @@
           ${g.characters.length ? `<h2><span class="mono">02</span>The cast</h2>
           <div class="cast">${g.characters.map(([n, d]) => `<div><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join('')}${g.slug === 'sinners' ? W.sinnersCast.map(([n, d]) => `<div><b>${n}</b><span>${d}</span></div>`).join('') : ''}</div>
           ${g.slug === 'sinners' ? `<ul class="shouts" aria-label="Signature lines">${W.sinnersSignature.map(([w, l]) => `<li><span>${w}:</span> <b>${l}</b></li>`).join('')}</ul>` : ''}` : ''}
-          ${nar(g).direction ? `<h2><span class="mono">03</span>Creative direction</h2>
+          ${nar(g).direction ? `<h2><span class="mono">${g.characters.length ? '03' : '02'}</span>${g.palette.length ? 'Creative direction' : 'Theme'}</h2>
           <p>${nar(g).direction}</p>
-          <div class="swatches" aria-label="Release palette">${g.palette.map(c => `<span style="background:${c}"><em>${c}</em></span>`).join('')}</div>` : ''}
+          ${g.palette.length ? `<div class="swatches" aria-label="Release palette">${g.palette.map(c => `<span style="background:${c}"><em>${c}</em></span>`).join('')}</div>` : ''}` : ''}
           ${g.alt ? `<div class="alt"><img src="assets/games/${art(g)}_v1_480w.webp" alt="${esc(g.title)} earlier cover concept${g.artTitle ? ` (shows the earlier working title ${g.artTitle})` : ''}" loading="lazy" decoding="async"><p>Earlier cover concept, kept on file for comparison.</p></div>` : ''}
           ${record(g)}`}
         </div>
         <aside class="side">
-          <h2 style="margin-top:0"><span class="mono">${nar(g).direction ? '04' : '02'}</span>Product information</h2>
+          <h2 style="margin-top:0"><span class="mono">${nar(g).direction ? (g.characters.length ? '04' : '03') : '02'}</span>Product information</h2>
           ${pil(g)}
           <p>${g.demo ? 'A free-play demo is available.' : 'No public demo yet.'} ${g.title} is intended for exclusive release on Stake, subject to platform approval. It is not available.</p>
           <a class="btn" href="#only-on-stake">How our games are distributed</a>
@@ -366,7 +366,7 @@
     main.innerHTML = html;
     const g = key === 'game' && D.games.find(x => x.slug === arg), p = key === 'update' && D.posts.find(x => x.slug === arg);
     document.title = g ? `${g.title} · ${code(g)} · Withdrawal Gaming` : p ? `${p.title} · Withdrawal Gaming` : window.WG_LEGAL[key] ? `${window.WG_LEGAL[key].title.replace(/\.$/, '')} · Withdrawal Gaming` : key === 'home' ? TITLES.home : `${TITLES[key] || 'Not found'} · Withdrawal Gaming`;
-    $('meta[name=description]').setAttribute('content', g ? `${g.title} (${code(g)}): ${nar(g).headline ? nar(g).headline + ' ' : ''}${g.status === 'in-development' ? 'An' : 'A'} ${STATUS[g.status][0].toLowerCase()} slot release from Withdrawal Gaming.` : 'Withdrawal Gaming is an independent studio making character-led, satirical slot games, intended for exclusive release on Stake via Stake Engine.');
+    $('meta[name=description]').setAttribute('content', g && g.metaDescription ? g.description : g ? `${g.title} (${code(g)}): ${nar(g).headline ? nar(g).headline + ' ' : ''}${g.status === 'in-development' ? 'An' : 'A'} ${STATUS[g.status][0].toLowerCase()} slot release from Withdrawal Gaming.` : 'Withdrawal Gaming is an independent studio making character-led, satirical slot games, intended for exclusive release on Stake via Stake Engine.');
     $$('nav.main a').forEach(a => a.removeAttribute('aria-current'));
     const nk = NAV[key]; if (nk) $(`nav.main a[href="#${nk}"]`)?.setAttribute('aria-current', 'page');
     $('nav.main').classList.remove('open'); $('.menu-toggle').setAttribute('aria-expanded', 'false');

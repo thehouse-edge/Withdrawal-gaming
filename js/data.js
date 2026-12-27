@@ -73,8 +73,10 @@ window.WG = {
       demo: false,
     },
     {
+      // Provisional artwork and copy, replaceable at any time. Website presentation only: no design, mechanics or production sign-off.
       slug: 'pig-business', band: '#1B1B1B', cover: null, lot: '004', title: 'PIG BUSINESS', status: 'concept', alt: false,
-      theme: null, world: null, palette: [], short: null, description: null, characters: [], direction: null,
+      theme: 'Property Development / Dark Fairy-Tale Satire', world: null, palette: [], short: null,
+      description: 'Three corrupt property developers. One highly negotiable building inspector. An entire city built on questionable foundations. Welcome to Pig Business.', metaDescription: true, characters: [], direction: null,
       specs: { grid: null, maxWin: null, rtp: null, volatility: null, features: null, release: null, devices: null },
       demo: false,
     },
