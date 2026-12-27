@@ -70,23 +70,15 @@ window.WG_NARR = {
   "support": [],
   "direction": "Florida-inspired criminal absurdity, neon nightlife, palm trees, exotic cars, steroids, questionable business ventures, corrupt personalities, social media excess and financially irresponsible reinvention."
  },
- "washed-up": {
+ "down-bros": {
   "batch": "005",
-  "title": "WASHED UP",
-  "classification": "Accounting Irregularities",
-  "headline": "LEGITIMATE BUSINESS. ALLEGEDLY.",
-  "story": [
-   "Having spent the better part of thirty years avoiding legitimate employment, Sal and his associates have decided to retire from organised crime and open a neighbourhood laundromat.",
-   "The machines haven't worked since 1998, nobody has seen a paying customer, and the business has somehow reported record profits for seven consecutive years.",
-   "Sal insists they've finally gone clean.",
-   "His accountant has entered witness protection."
-  ],
-  "taglines": [
-   "NOT EVERYTHING COMES OUT CLEAN.",
-   "DIRTY MONEY. CLEAN RECORD."
-  ],
+  "title": "DOWN BROS",
+  "classification": null,
+  "headline": null,
+  "story": [],
+  "taglines": [],
   "support": [],
-  "direction": "Ageing gangsters, organised crime, money laundering, suspicious accountants, questionable retirement plans and small businesses with inexplicably impressive financial statements."
+  "direction": null
  },
  "cult-classic": {
   "batch": "006",

@@ -23,11 +23,11 @@ window.WG_COPY = {
   "storySummary": "The origin story (fiction)",
   "story": [
    "There is a building in our imagination with no address. Its corridors smell faintly of toner. The signs on the doors are printed in the calm sans-serif used by companies that would like you to stop asking questions: FORMULATION. PACKAGING. QUALITY CONTROL. LABELLING. On the last door, someone has added, in marker: OBSERVATION. KNOCK.",
-   "In this building, ideas arrive in unmarked boxes. An algorithm that has started recommending itself. A laundromat that has never seen a sock. A man in a red convertible who has mistaken a sunset for a personal arrangement. Each box is opened, read, argued over, and given a batch number, because everything here gets a batch number. The kettle has one.",
+   "In this building, ideas arrive in unmarked boxes. An algorithm that has started recommending itself. A man in a red convertible who has mistaken a sunset for a personal arrangement. Each box is opened, read, argued over, and given a batch number, because everything here gets a batch number. The kettle has one.",
    "Formulation decides what an idea is. Packaging decides what it looks like. Labelling decides what can honestly be said about it, which is usually less than Packaging hoped. Quality Control does not do jokes. Quality Control checks the numbers, and when Quality Control says a figure is not ready, the figure waits. Everyone else waits with it.",
    "Somewhere in the building lives a two-tone capsule in white sneakers. Its file says: Qualifications, none documented. Employment status, somehow still employed. It was found on a sheet of labels one morning and has refused to leave. Nobody remembers ordering it.",
    "That is the building. It does not exist. If it did, it would be a licensing nightmare.",
-   "Withdrawal Gaming is an independent slot game development studio. We are developing six original titles: SINNERS, SNIFFERS, DOOM SCROLL, MID-LIFE CRISIS, WASHED UP and CULT CLASSIC. All are concepts or in development. None has been released, approved or made available to play, and no release date has been announced.",
+   "Withdrawal Gaming is an independent slot game development studio. We are developing six original titles: SINNERS, SNIFFERS, DOOM SCROLL, MID-LIFE CRISIS, DOWN BROS and CULT CLASSIC. All are concepts or in development. None has been released, approved or made available to play, and no release date has been announced.",
    "We are not a casino. We do not accept wagers, hold player accounts or offer real-money gambling on our website. We hold no gambling licence and claim no certification, award or partnership. Technical specifications, including RTP and maximum win, are published only when they are verified in approved game documentation.",
    "Our games are for adults only. Gambling should be entertainment. If it stops being fun, stop. Help is available from the organisations listed on our responsible gaming page.",
    "We dress like a pharmaceutical leaflet because official packaging speaks with total confidence and tells you almost nothing. We borrowed the confidence. We kept the information. So we print what is in the box on the box. We label fiction as fiction. We keep jokes away from the pages where people need plain facts.",
@@ -124,15 +124,6 @@ window.WG_COPY = {
    "The bathroom cabinet has changed too. It now contains <b>Regrowth Serum No. 9</b>, <b>Jawline Balm</b>, and a supplement whose label says only \"VIGOUR\" in gold. Ron takes it with breakfast and winks at the mirror. The mirror does not wink back. None of them have done anything. Ron describes all of them as \"early days\".",
    "Sandra, who was not consulted about any of this, has taken up pottery. She is very good at it. Nobody has asked her about her reinvention, which is going considerably better.",
    "AGEING IS OPTIONAL. APPARENTLY. Ron is still checking."
-  ],
-  "DIRTY LAUNDRY": [
-   "<b>Lathersby's</b> has been on the corner of Mercer Street for longer than anyone can remember, including Mercer Street. It is open twenty-four hours. It has nine machines, one folding table, a vending machine that only sells mints, and a notice in the window that reads: <em>\"Service washes by appointment. Appointments by appointment.\"</em>",
-   "It is run by <b>Sal</b>, who wears a black beanie, a pencil moustache and a gold tooth to fold towels and has washed the same shirt eleven times. Nobody asks why.",
-   "The customers are unusual. They arrive in fur coats and yachting caps, each carrying a single sock, and they leave forty minutes later looking relieved. They never take the sock with them.",
-   "In the back office, behind a frosted door marked PRIVATE, work <b>Gerald &amp; Gerald, Chartered</b>: two accountants who are not related, have never been seen apart and are the cleanest men in the city. Their shirts are white. Their desks are white. Their ledgers are spotless, because nothing is ever written in them.",
-   "And at the end of the row is <b>Machine No. 7</b>. It is always running. It has never contained clothes. Sal says it is \"doing the paperwork\". Gerald says it is \"a long cycle\". The other Gerald says nothing, which is his job.",
-   "Then a new customer arrives with an actual bag of actual laundry. Everyone stops.",
-   "NOT EVERYTHING COMES OUT CLEAN. Some of it was never meant to go in."
   ],
   "CULT CLASSIC": [
    "<b>The Society of the Long Weekend</b> began, according to its brochure, \"with a single sunrise and a question\". The question has not been disclosed. The sunrise is available as a framed print in the gift shop.",
@@ -267,7 +258,7 @@ window.WG_COPY = {
   ],
   [
    "Off label.",
-   "A creative choice nobody asked for: a laundromat comedy in a lobby of ancient gods. Never about how a real product is used, and never about how anyone plays."
+   "A creative choice nobody asked for: a cartoon comedy in a lobby of ancient gods. Never about how a real product is used, and never about how anyone plays."
   ],
   [
    "Side Effects.",
@@ -347,7 +338,7 @@ window.WG_COPY = {
     ],
     [
      "STATUS",
-     "Concept. Not available."
+     "In development. Not available."
     ],
     [
      "FURTHER INFORMATION",
@@ -412,40 +403,6 @@ window.WG_COPY = {
     [
      "STORAGE",
      "In the garage. Under a cover. Lovingly."
-    ],
-    [
-     "STATUS",
-     "Concept. Not available."
-    ],
-    [
-     "FURTHER INFORMATION",
-     "release sheet."
-    ]
-   ]
-  },
-  "DIRTY LAUNDRY": {
-   "title": "PRODUCT RECORD · WG-005 · WASHED UP",
-   "tag": "FICTION",
-   "rows": [
-    [
-     "CLASSIFICATION",
-     "Crime comedy (cartoon)"
-    ],
-    [
-     "FORM",
-     "One laundromat, open 24 hours"
-    ],
-    [
-     "CONTENTS",
-     "Nine machines. Two accountants. One cat. One machine nobody opens."
-    ],
-    [
-     "CARE",
-     "Wash at 40°. Ask nothing."
-    ],
-    [
-     "STORAGE",
-     "Behind frosted glass."
     ],
     [
      "STATUS",

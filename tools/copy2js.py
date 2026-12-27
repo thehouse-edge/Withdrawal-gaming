@@ -82,9 +82,10 @@ for m in re.finditer(r'\*\*(.+?)\*\*\n```\n(.*?)```', sec(18), re.S):
         if l.startswith(' '): rec['rows'][-1][1] += ' ' + inline(l.strip()); continue
         k, v = l.split(':', 1); rec['rows'].append([inline(k.strip()), inline(v.strip())])
     C['records'][m.group(1).strip()] = rec
-# Owner rename (Final Game Narratives directive): DIRTY LAUNDRY is now WASHED UP. Applied to published text values.
+# WG-005 is now DOWN BROS. Its earlier story and record are withdrawn; the title is renamed in published text values.
+for k in ('stories', 'records'): C.get(k, {}).pop('DIRTY LAUNDRY', None)
 def rename(o):
-    if isinstance(o, str): return o.replace('DIRTY LAUNDRY', 'WASHED UP')
+    if isinstance(o, str): return o.replace('DIRTY LAUNDRY', 'DOWN BROS')
     if isinstance(o, list): return [rename(x) for x in o]
     if isinstance(o, dict): return {k: rename(v) for k, v in o.items()}
     return o

@@ -17,7 +17,7 @@ and overwrite the existing files:
     assets/games/sniffers_480w.webp      assets/games/sniffers_960w.webp
     assets/games/doom-scroll_480w.webp   assets/games/doom-scroll_960w.webp
     assets/games/mid-life-crisis_480w.webp  assets/games/mid-life-crisis_960w.webp
-    assets/games/dirty-laundry_480w.webp    assets/games/dirty-laundry_960w.webp
+    assets/games/down-bros_480w.webp    assets/games/down-bros_960w.webp
     assets/games/cult-classic_480w.webp     assets/games/cult-classic_960w.webp
 
 **Option B, any single file (PNG/JPG/WebP):** upload it, for example to

@@ -60,7 +60,7 @@
 
   /* ---------------- shared blocks ---------------- */
   const release = (g, eager) => `<a class="release rv" href="#game-${g.slug}"><div class="slot">${cover(g, undefined, eager)}</div>
-    <div class="tag"><span class="mono">${code(g)}</span><h3>${g.title}</h3>${stamp(g.status)}<p>${nar(g).headline}</p></div></a>`;
+    <div class="tag"><span class="mono">${code(g)}</span><h3>${g.title}</h3>${stamp(g.status)}${nar(g).headline ? `<p>${nar(g).headline}</p>` : ''}</div></a>`;
   const specRows = g => {
     const s = g.specs;
     return [['Grid', s.grid], ['RTP', s.rtp], ['Volatility', s.volatility], ['Maximum win', s.maxWin], ['Bonus features', s.features], ['Release date', s.release, 'Not announced'], ['Devices', s.devices], ['Availability', 'Intended: Stake, subject to platform approval'], ['Demo', g.demo ? 'Available' : null, 'Not available yet']]
@@ -72,7 +72,7 @@
   const opener = (c, title, label, text, extra = '') => `<div class="opener rv"><div><p class="code">${c}</p><h2>${title}</h2></div><aside><b>${label}</b>${text}${extra}</aside></div>`;
   const tape = (items, cls = '') => `<div class="tape ${cls}" aria-hidden="true"><div class="track">${Array(2).fill(items.map(t => `<span>${t}</span>`).join('')).join('')}</div></div>`;
   const ledger = (list, thumbs = true) => `<table class="ledger rv"><caption class="sr">Development status of every release</caption><thead><tr><th>Cat. no.</th><th>Release</th><th class="x">Classification</th><th>Status</th><th class="x">Release date</th></tr></thead><tbody>
-    ${list.map(g => `<tr><td class="mono">${code(g)}</td><td class="t"><a href="#game-${g.slug}">${thumbs ? cover(g, '54px') : ''}${g.title}</a></td><td class="x">${nar(g).classification}</td><td>${stamp(g.status)}</td><td class="x mono">Not announced</td></tr>`).join('')}</tbody></table>`;
+    ${list.map(g => `<tr><td class="mono">${code(g)}</td><td class="t"><a href="#game-${g.slug}">${thumbs ? cover(g, '54px') : ''}${g.title}</a></td><td class="x">${nar(g).classification || tbc(null)}</td><td>${stamp(g.status)}</td><td class="x mono">Not announced</td></tr>`).join('')}</tbody></table>`;
   const index = list => `<div class="index">${list.map(p => `<a class="entry rv" href="#update-${p.slug}"><span class="k">${p.kind}<br><span class="stamp tbd" style="margin-top:10px">Draft · date TBC</span></span><h3>${esc(p.title)}</h3><p>${esc(p.dek)}</p></a>`).join('')}</div>`;
   const faq = () => `<div class="faq"><div class="rv"><p class="code mono" style="font-size:13px;letter-spacing:.12em">PIL · READ BEFORE USE</p><h2 style="font:400 clamp(46px,5.4vw,90px)/1 var(--cond);text-transform:uppercase">Patient information</h2><p style="margin-top:18px">Frequently asked questions, answered plainly.</p></div>
     <div class="rv">${D.faq.map(([q, a], i) => `<details><summary><span class="mono">Q.${String(i + 1).padStart(2, '0')}</span>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></div>`;
@@ -161,7 +161,7 @@
         <div class="rv">
           <p class="statement">We start with a <em>cast</em>, not a coin.</p>
           <div class="cols">
-            <p>Most lobbies run on gold coins, gemstones and the same three ancient gods. We would rather draw a detective bloodhound, a laundromat with excellent cash flow and a man in a red convertible finding himself.</p>
+            <p>Most lobbies run on gold coins, gemstones and the same three ancient gods. We would rather draw a detective bloodhound and a man in a red convertible finding himself.</p>
             <p>Every release starts as a premise you could pitch as a cartoon. Mechanics come next, and they have to earn their place. Nothing goes public until it is verified.</p>
             <p>We are a game studio, not a casino. We develop games intended for exclusive release on Stake, subject to platform approval; we do not accept wagers or hold player accounts.</p>
           </div>
@@ -188,7 +188,7 @@
 
   let filt = { status: 'all', theme: 'all', q: '' };
   V.games = () => {
-    const themes = D.games.map(g => nar(g).classification);
+    const themes = D.games.map(g => nar(g).classification).filter(Boolean);
     return head('Games · Catalogue WG-001 to WG-006', 'The collection', 'Six original releases, each with its own world. All are concepts or in development: nothing listed here is live or released.') + `
     <section class="wrap sec">
       <div class="filters" role="search">
@@ -203,7 +203,7 @@
   };
   function drawGrid() {
     const q = filt.q.trim().toLowerCase();
-    const list = D.games.filter(g => (filt.status === 'all' || g.status === filt.status) && (filt.theme === 'all' || nar(g).classification === filt.theme) && (!q || (g.title + ' ' + nar(g).classification + ' ' + nar(g).headline).toLowerCase().includes(q)));
+    const list = D.games.filter(g => (filt.status === 'all' || g.status === filt.status) && (filt.theme === 'all' || nar(g).classification === filt.theme) && (!q || [g.title, nar(g).classification, nar(g).headline].filter(Boolean).join(' ').toLowerCase().includes(q)));
     $('#grid').innerHTML = list.length ? list.map(g => release(g)).join('') : `<div class="empty"><h3>${filt.status === 'released' ? 'Nothing released yet.' : 'No matches.'}</h3><p style="margin:10px auto 0">${filt.status === 'released' ? 'Every Withdrawal Gaming release is currently a concept or in development.' : 'Try another classification or search.'}</p></div>`;
     $('#count').textContent = `${list.length} of ${D.games.length} releases`;
     reveal();
@@ -217,16 +217,18 @@
         <span class="clip" aria-hidden="true"><span class="cat">${g.lot}</span></span>
         <div class="wrap">
           <div>
-            <p class="crumb"><a href="#games">The collection</a><span aria-hidden="true">/</span><span>Batch ${nar(g).batch}</span><span aria-hidden="true">/</span><span>Classification: ${nar(g).classification}</span></p>
+            <p class="crumb"><a href="#games">The collection</a><span aria-hidden="true">/</span><span>Batch ${nar(g).batch}</span>${nar(g).classification ? `<span aria-hidden="true">/</span><span>Classification: ${nar(g).classification}</span>` : ''}</p>
             <h1 id="page-h">${g.title}</h1>
-            <p class="tl"><span>${nar(g).headline}</span></p>
+            ${nar(g).headline ? `<p class="tl"><span>${nar(g).headline}</span></p>` : ''}
             <div class="facts">${stamp(g.status)}<span>Release date: not announced</span><span>Demo: not available yet</span></div>
           </div>
           <div class="art">${cover(g, '(max-width: 860px) 290px, 470px', true)}</div>
         </div>
       </header>
       <div class="wrap rbody">
-        <div>
+        <div>${!nar(g).story.length ? `
+          <h2><span class="mono">01</span>Development status</h2>
+          <p>${g.title} is ${STATUS[g.status][0].toLowerCase()}. No further details have been announced.</p>` : `
           <h2><span class="mono">01</span>The story</h2>
           <div class="story lead-story">${nar(g).story.map(x => `<p>${x}</p>`).join('')}</div>
           <p class="rtl">${nar(g).taglines.map(t => `<span>${t}</span>`).join('')}</p>
@@ -238,10 +240,10 @@
           <p>${nar(g).direction}</p>
           <div class="swatches" aria-label="Release palette">${g.palette.map(c => `<span style="background:${c}"><em>${c}</em></span>`).join('')}</div>
           ${g.alt ? `<div class="alt"><img src="assets/games/${art(g)}_v1_480w.webp" alt="${esc(g.title)} earlier cover concept${g.artTitle ? ` (shows the earlier working title ${g.artTitle})` : ''}" loading="lazy" decoding="async"><p>Earlier cover concept, kept on file for comparison.</p></div>` : ''}
-          ${record(g)}
+          ${record(g)}`}
         </div>
         <aside class="side">
-          <h2 style="margin-top:0"><span class="mono">04</span>Product information</h2>
+          <h2 style="margin-top:0"><span class="mono">${nar(g).story.length ? '04' : '02'}</span>Product information</h2>
           ${pil(g)}
           <p>${g.demo ? 'A free-play demo is available.' : 'No public demo yet.'} ${g.title} is intended for exclusive release on Stake, subject to platform approval. It is not available.</p>
           <a class="btn" href="#only-on-stake">How our games are distributed</a>
@@ -257,7 +259,7 @@
         ${definition()}
         <h2>Why we exist</h2>
         <p>Most slot lobbies look the same. We think games can have premises, casts and punchlines, the way a good animated series does.</p>
-        <p>So every Withdrawal Gaming release starts as an idea you could pitch as a cartoon: a fallen detective bloodhound, a laundromat with excellent cash flow, a man in a red convertible finding himself. Mechanics come next, and they have to earn their place.</p>
+        <p>So every Withdrawal Gaming release starts as an idea you could pitch as a cartoon: a fallen detective bloodhound, a man in a red convertible finding himself. Mechanics come next, and they have to earn their place.</p>
         ${(o => `<h2>${o.heading}</h2>${o.paras.map(x => `<p>${x}</p>`).join('')}<p class="fact">${o.fact}</p><p class="signoff">${o.signoff}</p>${more(o.storySummary, o.story.map(x => `<p>${x}</p>`).join(''))}`)(W.origin)}
         <h2>How we work</h2>
         <ul><li><b>Characters first.</b> If the cast is not funny without the reels, the reels will not save it.</li><li><b>Readable at lobby size.</b> Every cover is designed to work as a phone thumbnail.</li><li><b>Honest labels.</b> No RTP, maximum win or release date goes public until it is verified.</li><li><b>Satire with limits.</b> The jokes are aimed at our characters and their worlds, never at players, and we never present gambling as a solution to anything.</li></ul>
@@ -353,7 +355,7 @@
   const NAV = { games: 'games', game: 'games', studio: 'studio', 'coming-soon': 'coming-soon', updates: 'updates', update: 'updates', contact: 'contact' };
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
-    if (h === 'game-dirty-laundry') { location.replace('#game-washed-up'); return; } // renamed: DIRTY LAUNDRY -> WASHED UP
+    if (h === 'game-dirty-laundry' || h === 'game-washed-up') { location.replace('#game-down-bros'); return; } // old WG-005 links -> DOWN BROS
     let key = h === 'partners' ? 'only-on-stake' : (h || 'home'), arg = null;
     if (h.startsWith('game-')) { key = 'game'; arg = h.slice(5); } else if (h.startsWith('update-')) { key = 'update'; arg = h.slice(7); }
     let html = V[key] ? V[key](arg) : null;
@@ -363,7 +365,7 @@
     main.innerHTML = html;
     const g = key === 'game' && D.games.find(x => x.slug === arg), p = key === 'update' && D.posts.find(x => x.slug === arg);
     document.title = g ? `${g.title} · ${code(g)} · Withdrawal Gaming` : p ? `${p.title} · Withdrawal Gaming` : window.WG_LEGAL[key] ? `${window.WG_LEGAL[key].title.replace(/\.$/, '')} · Withdrawal Gaming` : key === 'home' ? TITLES.home : `${TITLES[key] || 'Not found'} · Withdrawal Gaming`;
-    $('meta[name=description]').setAttribute('content', g ? `${g.title} (${code(g)}): ${nar(g).headline} A ${STATUS[g.status][0].toLowerCase()} slot release from Withdrawal Gaming.` : 'Withdrawal Gaming is an independent studio making character-led, satirical slot games, intended for exclusive release on Stake via Stake Engine.');
+    $('meta[name=description]').setAttribute('content', g ? `${g.title} (${code(g)}): ${nar(g).headline ? nar(g).headline + ' ' : ''}${g.status === 'in-development' ? 'An' : 'A'} ${STATUS[g.status][0].toLowerCase()} slot release from Withdrawal Gaming.` : 'Withdrawal Gaming is an independent studio making character-led, satirical slot games, intended for exclusive release on Stake via Stake Engine.');
     $$('nav.main a').forEach(a => a.removeAttribute('aria-current'));
     const nk = NAV[key]; if (nk) $(`nav.main a[href="#${nk}"]`)?.setAttribute('aria-current', 'page');
     $('nav.main').classList.remove('open'); $('.menu-toggle').setAttribute('aria-expanded', 'false');

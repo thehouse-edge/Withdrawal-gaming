@@ -38,7 +38,7 @@ window.WG = {
       demo: false,
     },
     {
-      slug: 'sniffers', band: '#1E2577', cover: null, lot: '002', title: 'SNIFFERS', status: 'concept', featured: true, alt: true,
+      slug: 'sniffers', band: '#1E2577', cover: null, lot: '002', title: 'SNIFFERS', status: 'in-development', featured: true, alt: true,
       theme: 'Dark comedy', world: 'A neon city after midnight, one table and some very bad decisions',
       palette: ['#26309A', '#E0218A', '#C7782E'],
       short: 'He used to have the best nose on the force. That was the problem.',
@@ -79,16 +79,9 @@ window.WG = {
       demo: false,
     },
     {
-      // WASHED UP: retitled cover (washed-up_*.webp). The earlier concept still shows the old working title, so alt is off.
-      slug: 'washed-up', band: '#0B4F45', cover: null, lot: '005', title: 'WASHED UP', status: 'concept', alt: false,
-      theme: 'Crime comedy', world: 'A laundromat that is somehow always busy and never has customers',
-      palette: ['#0F6B5C', '#E84FA8', '#9BC66A'],
-      short: 'Open 24 hours. Nobody has ever seen a customer.',
-      description: 'Sal runs a laundromat with spotless machines, a neon sign and suspiciously excellent cash flow. The socks are on the line, the bubbles are everywhere and the money is somehow always clean. WASHED UP is a crime comedy about a business that looks good on paper and nowhere else.',
-      characters: [
-        ['Sal', 'Black beanie, pencil moustache, gold tooth, a smile that says "receipts available on request". Fanning out a stack of notes that did not come from the coin slot.'],
-      ],
-      direction: 'Deep teal tiles, chrome machines, neon pink and cyan signage, and soap bubbles everywhere. Pulp-crime attitude in painted cartoon ink. Pure fiction, satirising the trope.',
+      // DOWN BROS replaces the previous WG-005 title. Title, artwork, branding and status only: no narrative has been approved yet.
+      slug: 'down-bros', band: '#9C1236', cover: null, lot: '005', title: 'DOWN BROS', status: 'in-development', alt: false,
+      theme: null, world: null, palette: [], short: null, description: null, characters: [], direction: null,
       specs: { grid: null, maxWin: null, rtp: null, volatility: null, features: null, release: null, devices: null },
       demo: false,
     },
@@ -127,6 +120,6 @@ window.WG = {
       body: ['SINNERS is our flagship concept: a 5×5 slot about temptation, with heaven and hell competing over a golden apple.', 'We are not publishing a maximum win figure. When one has been independently verified, it will appear on the release sheet.', 'RTP, volatility and features will be published once they have been independently verified. Until then, expect artwork, characters and the occasional confession.'] },
     { slug: 'why-our-games-have-a-plot', kind: 'Behind the scenes', title: 'Why our games have a plot', date: null,
       dek: 'On characters, satire and not drawing another gold coin.',
-      body: ['Most lobbies are full of gold coins, gemstones and lightning. We prefer people: a detective bloodhound, a laundromat owner with excellent cash flow, a man in a red convertible discovering himself.', 'Every Withdrawal Gaming title starts as a premise you could pitch as a cartoon. If the characters are not funny without the reels, the reels will not save them.', 'The satire is aimed at the characters and their worlds, never at players. Our games are for adults only, and should be played responsibly.'] },
+      body: ['Most lobbies are full of gold coins, gemstones and lightning. We prefer people: a detective bloodhound, a man in a red convertible discovering himself.', 'Every Withdrawal Gaming title starts as a premise you could pitch as a cartoon. If the characters are not funny without the reels, the reels will not save them.', 'The satire is aimed at the characters and their worlds, never at players. Our games are for adults only, and should be played responsibly.'] },
   ],
 };
