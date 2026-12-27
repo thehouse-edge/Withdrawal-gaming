@@ -83,9 +83,9 @@ for m in re.finditer(r'\*\*(.+?)\*\*\n```\n(.*?)```', sec(18), re.S):
         k, v = l.split(':', 1); rec['rows'].append([inline(k.strip()), inline(v.strip())])
     C['records'][m.group(1).strip()] = rec
 # WG-005 is now DOWN BROS. Its earlier story and record are withdrawn; the title is renamed in published text values.
-for k in ('stories', 'records'): C.get(k, {}).pop('DIRTY LAUNDRY', None)
+for k in ('stories', 'records'): [C.get(k, {}).pop(t, None) for t in ('DIRTY LAUNDRY', 'MID-LIFE CRISIS')]
 def rename(o):
-    if isinstance(o, str): return o.replace('DIRTY LAUNDRY', 'DOWN BROS')
+    if isinstance(o, str): return o.replace('DIRTY LAUNDRY', 'DOWN BROS').replace('MID-LIFE CRISIS', 'PIG BUSINESS')
     if isinstance(o, list): return [rename(x) for x in o]
     if isinstance(o, dict): return {k: rename(v) for k, v in o.items()}
     return o

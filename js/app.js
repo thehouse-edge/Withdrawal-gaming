@@ -28,11 +28,11 @@
   }
   /* abstract "molecule" - a satirical structural formula for the studio */
   const molecule = () => {
-    const at = [[200, 60, 'C', '#F05432'], [286, 110, 'S', '#B6A5ED'], [286, 210, 'M', '#C6DB42'], [200, 260, 'W', '#242522'], [114, 210, 'H', '#F2EEE4'], [114, 110, 'A', '#F2EEE4'], [370, 60, 'L', '#F2EEE4'], [36, 260, 'X', '#F2EEE4']];
+    const at = [[200, 60, 'C', '#D92332'], [286, 110, 'S', '#A5A5A5'], [286, 210, 'M', '#343434'], [200, 260, 'W', '#101010'], [114, 210, 'H', '#F2F0EB'], [114, 110, 'A', '#F2F0EB'], [370, 60, 'L', '#F2F0EB'], [36, 260, 'X', '#F2F0EB']];
     const bonds = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [1, 6], [4, 7]];
     return `<svg viewBox="0 0 410 310" role="img" aria-label="Abstract structural formula with atoms labelled C for characters, S for satire, M for mechanics and W for Withdrawal">
-      ${bonds.map(([a, b]) => `<line x1="${at[a][0]}" y1="${at[a][1]}" x2="${at[b][0]}" y2="${at[b][1]}" stroke="#242522" stroke-width="4"/>`).join('')}
-      ${at.map(([x, y, l, c]) => `<circle cx="${x}" cy="${y}" r="${l === 'W' ? 30 : 24}" fill="${c}" stroke="#242522" stroke-width="3"/><text x="${x}" y="${y + 7}" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="${l === 'W' ? 24 : 19}" fill="${l === 'W' ? '#F2EEE4' : '#242522'}">${l}</text>`).join('')}
+      ${bonds.map(([a, b]) => `<line x1="${at[a][0]}" y1="${at[a][1]}" x2="${at[b][0]}" y2="${at[b][1]}" stroke="#101010" stroke-width="4"/>`).join('')}
+      ${at.map(([x, y, l, c]) => `<circle cx="${x}" cy="${y}" r="${l === 'W' ? 30 : 24}" fill="${c}" stroke="#101010" stroke-width="3"/><text x="${x}" y="${y + 7}" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="${l === 'W' ? 24 : 19}" fill="${'WMC'.includes(l) ? '#FFFFFF' : '#101010'}">${l}</text>`).join('')}
     </svg>`;
   };
 
@@ -233,17 +233,17 @@
           <div class="story lead-story">${nar(g).story.map(x => `<p>${x}</p>`).join('')}</div>
           <p class="rtl">${nar(g).taglines.map(t => `<span>${t}</span>`).join('')}</p>
           ${nar(g).support.length ? `<ul class="support" aria-label="Supporting copy">${nar(g).support.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}
-          <h2><span class="mono">02</span>The cast</h2>
+          ${g.characters.length ? `<h2><span class="mono">02</span>The cast</h2>
           <div class="cast">${g.characters.map(([n, d]) => `<div><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join('')}${g.slug === 'sinners' ? W.sinnersCast.map(([n, d]) => `<div><b>${n}</b><span>${d}</span></div>`).join('') : ''}</div>
-          ${g.slug === 'sinners' ? `<ul class="shouts" aria-label="Signature lines">${W.sinnersSignature.map(([w, l]) => `<li><span>${w}:</span> <b>${l}</b></li>`).join('')}</ul>` : ''}
-          <h2><span class="mono">03</span>Creative direction</h2>
+          ${g.slug === 'sinners' ? `<ul class="shouts" aria-label="Signature lines">${W.sinnersSignature.map(([w, l]) => `<li><span>${w}:</span> <b>${l}</b></li>`).join('')}</ul>` : ''}` : ''}
+          ${nar(g).direction ? `<h2><span class="mono">03</span>Creative direction</h2>
           <p>${nar(g).direction}</p>
-          <div class="swatches" aria-label="Release palette">${g.palette.map(c => `<span style="background:${c}"><em>${c}</em></span>`).join('')}</div>
+          <div class="swatches" aria-label="Release palette">${g.palette.map(c => `<span style="background:${c}"><em>${c}</em></span>`).join('')}</div>` : ''}
           ${g.alt ? `<div class="alt"><img src="assets/games/${art(g)}_v1_480w.webp" alt="${esc(g.title)} earlier cover concept${g.artTitle ? ` (shows the earlier working title ${g.artTitle})` : ''}" loading="lazy" decoding="async"><p>Earlier cover concept, kept on file for comparison.</p></div>` : ''}
           ${record(g)}`}
         </div>
         <aside class="side">
-          <h2 style="margin-top:0"><span class="mono">${nar(g).story.length ? '04' : '02'}</span>Product information</h2>
+          <h2 style="margin-top:0"><span class="mono">${nar(g).direction ? '04' : '02'}</span>Product information</h2>
           ${pil(g)}
           <p>${g.demo ? 'A free-play demo is available.' : 'No public demo yet.'} ${g.title} is intended for exclusive release on Stake, subject to platform approval. It is not available.</p>
           <a class="btn" href="#only-on-stake">How our games are distributed</a>
@@ -356,6 +356,7 @@
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
     if (h === 'game-dirty-laundry' || h === 'game-washed-up') { location.replace('#game-down-bros'); return; } // old WG-005 links -> DOWN BROS
+    if (h === 'game-mid-life-crisis') { location.replace('#game-pig-business'); return; } // MID-LIFE CRISIS -> PIG BUSINESS
     let key = h === 'partners' ? 'only-on-stake' : (h || 'home'), arg = null;
     if (h.startsWith('game-')) { key = 'game'; arg = h.slice(5); } else if (h.startsWith('update-')) { key = 'update'; arg = h.slice(7); }
     let html = V[key] ? V[key](arg) : null;

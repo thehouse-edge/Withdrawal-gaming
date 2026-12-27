@@ -27,7 +27,7 @@ window.WG_COPY = {
    "Formulation decides what an idea is. Packaging decides what it looks like. Labelling decides what can honestly be said about it, which is usually less than Packaging hoped. Quality Control does not do jokes. Quality Control checks the numbers, and when Quality Control says a figure is not ready, the figure waits. Everyone else waits with it.",
    "Somewhere in the building lives a two-tone capsule in white sneakers. Its file says: Qualifications, none documented. Employment status, somehow still employed. It was found on a sheet of labels one morning and has refused to leave. Nobody remembers ordering it.",
    "That is the building. It does not exist. If it did, it would be a licensing nightmare.",
-   "Withdrawal Gaming is an independent slot game development studio. We are developing six original titles: SINNERS, SNIFFERS, DOOM SCROLL, MID-LIFE CRISIS, DOWN BROS and CULT CLASSIC. All are concepts or in development. None has been released, approved or made available to play, and no release date has been announced.",
+   "Withdrawal Gaming is an independent slot game development studio. We are developing six original titles: SINNERS, SNIFFERS, DOOM SCROLL, PIG BUSINESS, DOWN BROS and CULT CLASSIC. All are concepts or in development. None has been released, approved or made available to play, and no release date has been announced.",
    "We are not a casino. We do not accept wagers, hold player accounts or offer real-money gambling on our website. We hold no gambling licence and claim no certification, award or partnership. Technical specifications, including RTP and maximum win, are published only when they are verified in approved game documentation.",
    "Our games are for adults only. Gambling should be entertainment. If it stops being fun, stop. Help is available from the organisations listed on our responsible gaming page.",
    "We dress like a pharmaceutical leaflet because official packaging speaks with total confidence and tells you almost nothing. We borrowed the confidence. We kept the information. So we print what is in the box on the box. We label fiction as fiction. We keep jokes away from the pages where people need plain facts.",
@@ -116,14 +116,6 @@ window.WG_COPY = {
    "Then The Feed does something it has never done before. It posts a status update of its own: <em>\"Does anyone know what we're for?\"</em>",
    "It gets four million likes and no answers.",
    "THE INTERNET WAS A MISTAKE. Gabblewick is reviewing that feedback."
-  ],
-  "MID-LIFE CRISIS": [
-   "On the morning of his fiftieth birthday, <b>Ron Bigley</b> looked in the mirror and saw a man who deserved more. By lunchtime he was <b>Big Ron</b>.",
-   "By the end of the week Big Ron had: a red convertible from <b>Dez</b>, who called it \"an investment in you\"; a leather jacket one size too ambitious; a cryptocurrency he has explained to <b>Sandra</b> four times (she now understands it better than he does); and a haircut that he insists was entirely his decision. The barber has a different account.",
-   "He has also bought a ticket to <b>YOU, BUT LOUDER</b>, a weekend seminar hosted by <b>Tony Summit</b>, a motivational speaker who has written eleven books on confidence and has never once finished a sentence quietly. Tony believes every man has a lion inside him. Ron has started roaring in the car.",
-   "The bathroom cabinet has changed too. It now contains <b>Regrowth Serum No. 9</b>, <b>Jawline Balm</b>, and a supplement whose label says only \"VIGOUR\" in gold. Ron takes it with breakfast and winks at the mirror. The mirror does not wink back. None of them have done anything. Ron describes all of them as \"early days\".",
-   "Sandra, who was not consulted about any of this, has taken up pottery. She is very good at it. Nobody has asked her about her reinvention, which is going considerably better.",
-   "AGEING IS OPTIONAL. APPARENTLY. Ron is still checking."
   ],
   "CULT CLASSIC": [
    "<b>The Society of the Long Weekend</b> began, according to its brochure, \"with a single sunrise and a question\". The question has not been disclosed. The sunrise is available as a framed print in the gift shop.",
@@ -369,40 +361,6 @@ window.WG_COPY = {
     [
      "STORAGE",
      "Offline, ideally."
-    ],
-    [
-     "STATUS",
-     "Concept. Not available."
-    ],
-    [
-     "FURTHER INFORMATION",
-     "release sheet."
-    ]
-   ]
-  },
-  "MID-LIFE CRISIS": {
-   "title": "PRODUCT RECORD · WG-004 · MID-LIFE CRISIS",
-   "tag": "FICTION",
-   "rows": [
-    [
-     "CLASSIFICATION",
-     "Comedy of reinvention"
-    ],
-    [
-     "FORM",
-     "One convertible, red, roof down in all weathers"
-    ],
-    [
-     "CONTENTS",
-     "One man, newly named. One jacket, ambitious. One haircut, disputed. One wife, not consulted."
-    ],
-    [
-     "ALSO CONTAINS",
-     "Regrowth Serum No. 9 (fictional). No effect."
-    ],
-    [
-     "STORAGE",
-     "In the garage. Under a cover. Lovingly."
     ],
     [
      "STATUS",

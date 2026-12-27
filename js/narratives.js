@@ -53,22 +53,22 @@ window.WG_NARR = {
   "support": [],
   "direction": "Internet culture, influencers, conspiracy theorists, social media algorithms, misinformation, podcast culture and self-appointed online experts."
  },
- "mid-life-crisis": {
+ "pig-business": {
   "batch": "004",
-  "title": "MID-LIFE CRISIS",
-  "classification": "Reckless Reinvention",
-  "headline": "SUNSHINE. SUBSTANCES. POOR DECISIONS.",
+  "title": "PIG BUSINESS",
+  "classification": "Property corruption",
+  "headline": "Three brothers. Zero building permits.",
   "story": [
-   "Recently divorced, medically enhanced and financially irresponsible, a forty-five-year-old has relocated to a coastal paradise to pursue what he describes as legitimate business opportunities.",
-   "Within three weeks, he's acquired a sports car, a nightclub, a suspicious business partner and the attention of several federal agencies.",
-   "His ex-wife calls it a breakdown. His personal trainer calls it a transformation.",
-   "The authorities are calling it an ongoing investigation."
+   "Three little pigs turned their inheritance into a multimillion-dollar property empire through hard work, determination and an alarming number of building code violations.",
+   "The first builds with straw. The second builds with sticks. The third has connections in local government.",
+   "Everything was going remarkably well until the building inspector arrived.",
+   "He’s a wolf."
   ],
   "taglines": [
-   "FORTY IS THE NEW FELONY."
+   "HUFF. PUFF. PAY UP."
   ],
   "support": [],
-  "direction": "Florida-inspired criminal absurdity, neon nightlife, palm trees, exotic cars, steroids, questionable business ventures, corrupt personalities, social media excess and financially irresponsible reinvention."
+  "direction": null
  },
  "down-bros": {
   "batch": "005",

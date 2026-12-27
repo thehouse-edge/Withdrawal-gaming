@@ -16,7 +16,7 @@ and overwrite the existing files:
     assets/games/sinners_480w.webp       assets/games/sinners_960w.webp
     assets/games/sniffers_480w.webp      assets/games/sniffers_960w.webp
     assets/games/doom-scroll_480w.webp   assets/games/doom-scroll_960w.webp
-    assets/games/mid-life-crisis_480w.webp  assets/games/mid-life-crisis_960w.webp
+    assets/games/pig-business_480w.webp  assets/games/pig-business_960w.webp
     assets/games/down-bros_480w.webp    assets/games/down-bros_960w.webp
     assets/games/cult-classic_480w.webp     assets/games/cult-classic_960w.webp
 

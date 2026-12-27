@@ -73,15 +73,8 @@ window.WG = {
       demo: false,
     },
     {
-      slug: 'mid-life-crisis', band: '#8E0F2B', cover: null, lot: '004', title: 'MID-LIFE CRISIS', status: 'concept', alt: true,
-      theme: 'Lifestyle satire', world: 'Ocean boulevard at permanent sunset',
-      palette: ['#C8102E', '#F7A531', '#7B2A8C'],
-      short: 'New car. New shirt. Same guy.',
-      description: 'He has sold the sensible saloon, bought the red convertible and rediscovered a floral shirt last seen in 1986. Now he is parked on the boulevard, chin up, gold watch out, convinced the sunset is for him. MID-LIFE CRISIS is a comedy of reinvention: confidence unlimited, self-awareness pending.',
-      characters: [
-        ['Big Ron', 'Aviators, chest hair, gold watch, gold chain. Leaning back in the convertible like he invented it.'],
-      ],
-      direction: 'Synth-sunset oranges and magentas, palm silhouettes and art-deco hotels, with a glossy red car filling the frame. Affectionate satire of reinvention.',
+      slug: 'pig-business', band: '#1B1B1B', cover: null, lot: '004', title: 'PIG BUSINESS', status: 'concept', alt: false,
+      theme: null, world: null, palette: [], short: null, description: null, characters: [], direction: null,
       specs: { grid: null, maxWin: null, rtp: null, volatility: null, features: null, release: null, devices: null },
       demo: false,
     },
