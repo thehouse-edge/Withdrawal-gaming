@@ -18,7 +18,7 @@
 
   /* artwork: one function decides which file a cover uses (see data.js ARTWORK SWAP) */
   function cover(g, sizes = '(max-width: 900px) 46vw, 400px', eager = false, cls = '') {
-    const a = g.cover ? `src="${esc(g.cover)}"` : `src="assets/games/${art(g)}_960w.webp?v=3.0" srcset="assets/games/${art(g)}_480w.webp?v=3.0 480w, assets/games/${art(g)}_960w.webp?v=3.0 960w" sizes="${sizes}"`;
+    const a = g.cover ? `src="${esc(g.cover)}"` : `src="assets/games/${art(g)}_960w.webp?v=4.0" srcset="assets/games/${art(g)}_480w.webp?v=4.0 480w, assets/games/${art(g)}_960w.webp?v=4.0 960w" sizes="${sizes}"`;
     return `<img ${a} alt="${esc(altText(g))}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} width="960" height="1312" decoding="async" ${cls ? `class="${cls}"` : ''}>`;
   }
   function barcode(str, h = 30) {
@@ -55,23 +55,23 @@
 
   /* ---------------- shared blocks ---------------- */
   const release = (g, eager) => `<a class="release rv" href="#game-${g.slug}"><div class="slot">${cover(g, undefined, eager)}</div>
-    <div class="tag"><span class="mono">${code(g)}</span><h3>${g.title}</h3>${stamp(g.status)}${nar(g).headline ? `<p>${nar(g).headline}</p>` : ''}</div></a>`;
+    <div class="tag"><span class="mono">${code(g)}</span><h3>${g.title}</h3>${stamp(g.status)}<p${nar(g).headline ? '' : ' aria-hidden="true"'}>${nar(g).headline || '&nbsp;'}</p></div></a>`;
   const specRows = g => {
     const s = g.specs;
     return [['Grid', s.grid], ['RTP', s.rtp], ['Volatility', s.volatility], ['Maximum win', s.maxWin], ['Bonus features', s.features], ['Release date', s.release, 'Not announced'], ['Devices', s.devices], ['Availability', 'Intended: Stake, subject to platform approval'], ['Demo', g.demo ? 'Available' : null, 'Not available yet']]
       .map(([k, v, t]) => `<tr><th scope="row">${k}</th><td>${tbc(v, t)}</td></tr>`).join('');
   };
-  const pil = g => `<div class="pil"><div class="ph"><span>The small print, ${code(g)}</span><span>${STATUS[g.status][0]}</span></div>
+  const pil = (g, titled) => `<div class="pil"><div class="ph"><span>${titled ? '' : 'The small print, '}${code(g)}</span><span>${STATUS[g.status][0]}</span></div>
     <table><caption class="sr">${esc(g.title)} specification</caption>${specRows(g)}</table>
     <div class="pf"><span>Figures are published only once verified in approved game documentation. TBC means to be confirmed.</span>${barcode(code(g))}</div></div>`;
   const opener = (c, title, label, text, extra = '') => `<div class="opener rv"><div><p class="code">${c}</p><h2>${title}</h2></div><aside><b>${label}</b>${text}${extra}</aside></div>`;
   const tape = (items, cls = '') => `<div class="tape ${cls}" aria-hidden="true"><div class="track">${Array(2).fill(items.map(t => `<span>${t}</span>`).join('')).join('')}</div></div>`;
   const ledger = (list, thumbs = true) => `<table class="ledger rv"><caption class="sr">Development status of every release</caption><thead><tr><th>Cat. no.</th><th>Release</th><th class="x">Classification</th><th>Status</th><th class="x">Release date</th></tr></thead><tbody>
     ${list.map(g => `<tr><td class="mono">${code(g)}</td><td class="t"><a href="#game-${g.slug}">${thumbs ? cover(g, '54px') : ''}${g.title}</a></td><td class="x">${nar(g).classification || tbc(null)}</td><td>${stamp(g.status)}</td><td class="x mono">Not announced</td></tr>`).join('')}</tbody></table>`;
-  const index = list => `<div class="index">${list.map(p => `<a class="entry rv" href="#update-${p.slug}"><span class="k">${p.kind}<br><span class="stamp tbd" style="margin-top:10px">Draft · date TBC</span></span><h3>${esc(p.title)}</h3><p>${esc(p.dek)}</p></a>`).join('')}</div>`;
-  const faq = () => `<div class="faq"><div class="rv"><p class="code">Go on then, ask</p><h2 style="font:400 clamp(46px,5.4vw,90px)/1 var(--cond);text-transform:uppercase">Stupid questions</h2><p style="margin-top:18px">Frequently asked questions, answered plainly.</p></div>
+  const index = list => `<div class="index">${list.map(p => `<a class="entry rv" href="#update-${p.slug}"><span class="k">${p.kind}<br><span class="stamp tbd">Draft · date TBC</span></span><h3>${esc(p.title)}</h3><p>${esc(p.dek)}</p></a>`).join('')}</div>`;
+  const faq = () => `<div class="faq"><div class="rv"><p class="kick">Go on then, ask</p><h2><span class="alt">Stupid</span><br>questions</h2><p>Frequently asked questions, answered plainly.</p></div>
     <div class="rv">${D.faq.map(([q, a], i) => `<details><summary><span class="mono">Q.${String(i + 1).padStart(2, '0')}</span>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></div>`;
-  const head = (c, h, p) => `<section class="page-head ht"><div class="wrap"><p class="code">${c}</p><h1 id="page-h"${fit(h) > 15 ? ' class="wide"' : ''}>${h}</h1>${p ? `<p>${p}</p>` : ''}</div></section>`;
+  const head = (c, h, p) => `<section class="page-head ht"><div class="wrap"><div><p class="code">${c}</p><h1 id="page-h"${fit(h) > 15 ? ' class="wide"' : ''}>${h}</h1>${p ? `<p>${p}</p>` : ''}</div></div></section>`;
 
 
   /* exclusive distribution: replaces trade/partner sections (V2.1) */
@@ -82,7 +82,7 @@
       <tr><th scope="row">Status</th><td>In development. Not yet submitted or approved</td></tr></table>
     <div class="pf"><span>No generic substitute.</span>${barcode('WG-ONLY-ON-STAKE')}</div></div>`;
   const only = () => `<section class="only ht" aria-labelledby="only-h"><div class="wrap">
-      <div class="rv"><p class="code">If they ever say yes</p><h2 id="only-h">Exclusively.<br>On Stake.<br>Eventually, if approved.</h2>
+      <div class="rv"><p class="kick">If they ever say yes</p><h2 id="only-h">Exclusively.<br>On Stake. <span class="alt">Eventually, if approved.</span></h2>
         <p class="sub">Status: intended distribution. Not yet submitted or approved.</p>
         <p>Our games are being developed for exclusive distribution on Stake through Stake Engine, subject to platform approval. One lobby, one community, one place to find them. No aggregators, no generic substitutes.</p></div>
       <div class="rv">${script()}<div class="cta">${stakeBtn('Intended for Stake — coming soon', 'lg')}<p>Our games are not on Stake yet. Nothing has been submitted or approved.</p></div></div>
@@ -128,7 +128,7 @@
     ${tape(['Bad decisions, beautifully drawn', 'Six releases in the lab', 'Intended for Stake', '18+', 'Not as prescribed', 'Sorry, mum'])}
 
     <section class="wrap" aria-labelledby="col-h">
-      ${opener('None of them are role models', '<span id="col-h">The collection</span>', 'Games', 'Six original releases, each with its own world and cast. All are concepts or in development: nothing here is live or available to play.', '<p style="margin-top:14px"><a class="link" href="#games">Filter the full collection</a></p>')}
+      ${opener('None of them are role models', '<span id="col-h">The collection</span>', 'Games', 'Six original releases, each with its own world and cast. All are concepts or in development: nothing here is live or available to play.', '<p><a class="link" href="#games">Filter the full collection</a></p>')}
       <div class="collection">${D.games.map((g, i) => release(g, i < 3)).join('')}</div>
     </section>
 
@@ -136,7 +136,7 @@
       <div class="wrap">
         <div><a class="art" href="#game-${f.slug}" aria-label="${f.title} release sheet">${cover(f, '(max-width: 860px) 320px, 480px')}${sticker('Not suitable for church')}</a><div class="lot" aria-hidden="true"><strong>Lot ${f.lot} · Flagship</strong><span>Grid 5×5 proposed<br>Release date not announced</span>${barcode(code(f))}</div></div>
         <div class="copy rv">
-          <p class="code">The flagship. God help us.</p>
+          <p class="kick">The flagship. God help us.</p>
           <h2 id="spot-h">${f.title}</h2>
           <p class="tl">${f.taglines.map(t => `<span>${t}</span>`).join('')}</p>
           <div class="story">${nar(f).story.map(x => `<p>${x}</p>`).join('')}</div>
@@ -152,16 +152,16 @@
     </section>
 
     <section class="band-lilac ht" aria-labelledby="formula-h"><div class="wrap">
-      ${opener('Made by questionable people', '<span id="formula-h">The formula</span>', 'Studio', 'What goes into a Withdrawal Gaming release, and what we leave out.').replace('opener rv', 'opener flip rv')}
+      ${opener('Made by questionable people', '<span id="formula-h">The <span class="alt">formula</span></span>', 'Studio', 'What goes into a Withdrawal Gaming release, and what we leave out.').replace('opener rv', 'opener flip rv')}
       <div class="formula">
         <div class="rv">
-          <p class="statement">We start with a <em>cast</em>, not a coin.</p>
+          <p class="statement">We start with a <span class="nb"><em>cast</em>,</span> not a coin.</p>
           <div class="cols">
             <p>Most lobbies run on gold coins, gemstones and the same three ancient gods. We would rather draw a detective bloodhound and three pigs in property development.</p>
             <p>Every release starts as a premise you could pitch as a cartoon. Mechanics come next, and they have to earn their place. Nothing goes public until it is verified.</p>
             <p>We are a game studio, not a casino. We develop games intended for exclusive release on Stake, subject to platform approval; we do not accept wagers or hold player accounts.</p>
           </div>
-          <p style="margin-top:10px"><a class="link" href="#studio">Read the full formula</a></p>
+          <p><a class="link" href="#studio">Read the full formula</a></p>
         </div>
         <div class="sheet rv">
           <div class="sh"><span>What goes in</span><span>Per game</span></div>
@@ -179,7 +179,7 @@
       ${index(D.posts)}
     </section>
 
-    <section class="wrap" style="padding-top:clamp(80px,10vw,150px)" aria-label="Frequently asked questions">${faq()}</section>`;
+    <section class="wrap" aria-label="Frequently asked questions">${faq()}</section>`;
   };
 
   let filt = { status: 'all', theme: 'all', q: '' };
@@ -200,7 +200,7 @@
   function drawGrid() {
     const q = filt.q.trim().toLowerCase();
     const list = D.games.filter(g => (filt.status === 'all' || g.status === filt.status) && (filt.theme === 'all' || nar(g).classification === filt.theme) && (!q || [g.title, nar(g).classification, nar(g).headline].filter(Boolean).join(' ').toLowerCase().includes(q)));
-    $('#grid').innerHTML = list.length ? list.map(g => release(g)).join('') : `<div class="empty"><h3>${filt.status === 'released' ? 'Nothing released yet.' : 'No matches.'}</h3><p style="margin:10px auto 0">${filt.status === 'released' ? 'Every Withdrawal Gaming release is currently a concept or in development.' : 'Try another classification or search.'}</p></div>`;
+    $('#grid').innerHTML = list.length ? list.map(g => release(g)).join('') : `<div class="empty"><h3>${filt.status === 'released' ? 'Nothing released yet.' : 'No matches.'}</h3><p>${filt.status === 'released' ? 'Every Withdrawal Gaming release is currently a concept or in development.' : 'Try another classification or search.'}</p></div>`;
     $('#count').textContent = `${list.length} of ${D.games.length} releases`;
     reveal();
   }
@@ -235,21 +235,21 @@
           ${nar(g).direction ? `<h2><span class="mono">${g.characters.length ? '03' : '02'}</span>${g.themeOnly ? 'Theme' : 'Creative direction'}</h2>
           <p>${nar(g).direction}</p>
           ${g.palette.length ? `<div class="swatches" aria-label="Release palette">${g.palette.map(c => `<span style="background:${c}"><em>${c}</em></span>`).join('')}</div>` : ''}` : ''}
-          ${g.alt ? `<div class="alt"><img src="assets/games/${art(g)}_v1_480w.webp" alt="${esc(g.title)} earlier cover concept${g.artTitle ? ` (shows the earlier working title ${g.artTitle})` : ''}" loading="lazy" decoding="async"><p>Earlier cover concept, kept on file for comparison.</p></div>` : ''}
+          ${g.alt ? `<div class="alt-cover"><img src="assets/games/${art(g)}_v1_480w.webp" alt="${esc(g.title)} earlier cover concept${g.artTitle ? ` (shows the earlier working title ${g.artTitle})` : ''}" loading="lazy" decoding="async"><p>Earlier cover concept, kept on file for comparison.</p></div>` : ''}
           ${record(g)}`}
         </div>
         <aside class="side">
-          <h2 style="margin-top:0"><span class="mono">${nar(g).direction ? (g.characters.length ? '04' : '03') : '02'}</span>The small print</h2>
-          ${pil(g)}
+          <h2><span class="mono">${nar(g).direction ? (g.characters.length ? '04' : '03') : '02'}</span>The small print</h2>
+          ${pil(g, true)}
           <p>${g.demo ? 'A free-play demo is available.' : 'No public demo yet.'} ${g.title} is intended for exclusive release on Stake, subject to platform approval. It is not available.</p>
           <a class="btn" href="#only-on-stake">How our games are distributed</a>
         </aside>
       </div>
-      <a class="next" href="#game-${next.slug}" style="--nb:${next.band}"><div class="wrap"><div><span class="mono">Next release · ${code(next)}</span><strong>${next.title} →</strong></div>${cover(next, '140px')}</div></a>
+      <a class="next" href="#game-${next.slug}" style="--nb:${next.band}"><div class="wrap"><div><span class="mono">Next release · ${code(next)}</span><strong>${next.title} <span class="arr">→</span></strong></div>${cover(next, '140px')}</div></a>
     </article>`;
   };
 
-  V.studio = () => head('Made by questionable people', 'The formula', 'An independent studio for original slot games with their own worlds, characters and running jokes.') + `
+  V.studio = () => head('Made by questionable people', 'The <span class="alt">formula</span>', 'An independent studio for original slot games with their own worlds, characters and running jokes.') + `
     <section class="wrap sec two">
       <div class="prose">
         ${definition()}
@@ -266,23 +266,23 @@
       </div>
       <div class="aside-stack"><div class="sheet in">
         <div class="sh"><span>Studio vs operator</span><span>Fact sheet</span></div>
-        <div style="padding:16px">
+        <div class="body">
           <p><b>We are</b> an independent game development studio.</p>
           <p><b>We are not</b> a casino. We do not accept wagers, run player accounts or offer real-money gambling on this website.</p>
           <p><b>Distribution:</b> intended exclusively via Stake Engine, for release on Stake. Not yet approved.</p>
-          <p style="margin:0"><b>Age:</b> our games are for adults only (18+, or higher where local law requires).</p>
+          <p><b>Age:</b> our games are for adults only (18+, or higher where local law requires).</p>
         </div>
       </div>
       ${patientZero()}</div>
     </section>
-    <section class="wrap" style="padding-top:clamp(80px,10vw,140px)">${faq()}</section>
+    <section class="wrap">${faq()}</section>
     <section class="wrap sec"><div class="prose">${more('Glossary', `<dl class="gloss">${W.glossary.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>`)}<p class="closing">${W.closing}</p></div></section>`;
 
   V['coming-soon'] = () => head('Allegedly working on it', 'In the lab', 'Development status for every release. Dates appear when they are real, not before.') + `<section class="wrap sec">${ledger(D.games)}</section>`;
   V.updates = () => head('We talk too much', 'Side effects', 'Studio announcements, development notes and behind-the-scenes. Occasionally confessions. Drafts are marked as drafts.') + `<section class="wrap sec">${index(D.posts)}</section>`;
   V.update = slug => {
     const p = D.posts.find(x => x.slug === slug); if (!p) return null;
-    return head(p.kind, esc(p.title), esc(p.dek)) + `<section class="wrap sec prose"><div class="draft"><span class="stamp tbd">Draft</span><span>Publication date to be confirmed. Copy subject to owner approval.</span></div>${p.body.map(b => `<p>${esc(b)}</p>`).join('')}<p style="margin-top:30px"><a class="btn sm" href="#updates">All side effects</a></p></section>`;
+    return head(p.kind, esc(p.title), esc(p.dek)) + `<section class="wrap sec prose"><div class="draft"><span class="stamp tbd">Draft</span><span>Publication date to be confirmed. Copy subject to owner approval.</span></div>${p.body.map(b => `<p>${esc(b)}</p>`).join('')}<p><a class="btn sm" href="#updates">All side effects</a></p></section>`;
   };
 
   const opts = a => a.map(o => `<option>${o}</option>`).join('');
@@ -294,7 +294,7 @@
       <div class="full"><label for="f-msg">Message <span class="req">*</span></label><textarea id="f-msg" name="message" rows="5" required></textarea><span class="err"></span></div>
       <div class="full check"><input id="f-ok" name="consent" type="checkbox" required><label for="f-ok">I agree that Withdrawal Gaming may use these details to reply to this enquiry, as described in the <a href="#privacy">privacy policy</a>. <span class="req">*</span></label></div>
       <span class="err full" id="f-ok-err"></span>
-      <div class="full" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center"><button class="btn solid" type="submit">Send enquiry</button><span class="small">Fields marked * are required.</span></div>
+      <div class="full send"><button class="btn solid" type="submit">Send enquiry</button><span class="small">Fields marked * are required.</span></div>
       <div class="notice" role="status" hidden></div>
     </form>`;
   }
@@ -310,8 +310,8 @@
         <p>Every Withdrawal Gaming release is a concept or in development. No game has been submitted, approved or released on Stake yet, and no promotion or placement is guaranteed. When a release goes live, its release sheet will say so.</p>
         <p class="small">Stake and Stake Engine are trademarks of their respective owners. No endorsement is implied.</p>
       </div>
-      <div>${script()}<div class="cta" style="margin-top:22px">${stakeBtn('Intended for Stake — coming soon', 'lg')}<p class="small" style="margin:12px 0 0">Opens stake.com in a new tab. Our games are not available there yet.</p></div>
-        <p style="margin-top:34px">Other business, media or technical questions? <a class="link" href="#contact">Contact the studio</a>.</p></div>
+      <div>${script()}<div class="cta">${stakeBtn('Intended for Stake — coming soon', 'lg')}<p class="small">Opens stake.com in a new tab. Our games are not available there yet.</p></div>
+        <p>Other business, media or technical questions? <a class="link" href="#contact">Contact the studio</a>.</p></div>
     </section>`;
 
   V.contact = () => {
@@ -326,7 +326,7 @@
         <div><h3>Careers &amp; collaborations</h3><p>Illustrators, animators, developers.</p><span class="tbc">Address to be confirmed</span></div>
         <div><h3>Complaints</h3><p>How we handle complaints about this website is set out in the <a class="link" href="#terms">terms of use</a>.</p><span></span></div>
       </div>
-      <div class="two"><div><h2 style="font:400 clamp(30px,3vw,44px)/1 var(--display)">Send a message</h2><p class="small" style="margin-top:14px">We do not hold player accounts. Questions about a game on a casino platform should go to that platform.</p></div>${form('contact')}</div>
+      <div class="two"><div><h2 class="h">Send a message</h2><p class="small">We do not hold player accounts. Questions about a game on a casino platform should go to that platform.</p></div>${form('contact')}</div>
     </section>`;
   };
 
@@ -377,15 +377,13 @@
 
   /* mobile menu: full screen, locks the page behind it, closes on Escape or navigation */
   function menu(open) { $('nav.main').classList.toggle('open', open); $('.menu-toggle').setAttribute('aria-expanded', open); $('.menu-toggle .sr').textContent = open ? 'Close menu' : 'Menu'; document.documentElement.classList.toggle('menu-open', open); }
-  /* oversized heads: measure the words once in Anton, so each head fills its own line at any width */
-  const pen = document.createElement('canvas').getContext('2d');
+  /* oversized heads: measured in the live fonts, so mixed faces and italic overhang fit their column at any width.
+     Section and page heads use the whole line; game titles use their longest word */
   function fitHeads() {
-    pen.font = "100px Anton";
-    const w = t => pen.measureText(t.toUpperCase()).width / 100;
-    $$('.opener h2, .page-head h1:not(.wide)').forEach(h => h.style.setProperty('--k', w(h.textContent).toFixed(3)));
-    $$('.rhead h1').forEach(h => h.style.setProperty('--k', Math.max(2.6, ...h.textContent.split(' ').map(w)).toFixed(3)));
+    const run = (sel, width) => { const hs = $$(sel); hs.forEach(h => { h.style.fontSize = '100px'; h.style.width = width; }); const w = hs.map(h => h.getBoundingClientRect().width / 100); hs.forEach((h, i) => { h.style.fontSize = h.style.width = ''; h.style.setProperty('--k', w[i].toFixed(3)); }); };
+    run('.opener h2, .page-head h1:not(.wide)', 'max-content'); run('.rhead h1', 'min-content');
   }
-  document.fonts?.load('100px Anton').then(fitHeads);
+  if (document.fonts) Promise.all([document.fonts.load("italic 900 100px 'Barlow Condensed'"), document.fonts.load("100px 'Bowlby One SC'")]).then(fitHeads);
   /* page cut: a torn sheet pulled off the new page. The page is already there; nothing waits for it */
   let cuts = -1;
   function cut() {
@@ -399,7 +397,7 @@
     figure?.destroy(); figure = null;
     const el = $('[data-trap]'); if (!el) return;
     const go = () => { if (el.isConnected && !figure && window.WG_TRAP) figure = window.WG_TRAP(el); };
-    const load = () => { if (window.WG_TRAP) return go(); const s = document.createElement('script'); s.src = 'js/trap.js?v=3.0'; s.onload = go; document.head.append(s); };
+    const load = () => { if (window.WG_TRAP) return go(); const s = document.createElement('script'); s.src = 'js/trap.js?v=4.0'; s.onload = go; document.head.append(s); };
     if (!('IntersectionObserver' in window)) return load();
     const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '400px' }); o.observe(el);
   }
