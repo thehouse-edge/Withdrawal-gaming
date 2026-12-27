@@ -360,7 +360,6 @@
     let html = V[key] ? V[key](arg) : null;
     if (html == null) { key = 'notfound'; html = V.notfound(); }
     const main = $('#main');
-    main.style.animation = 'none'; main.offsetHeight; main.style.animation = '';
     main.innerHTML = html; document.body.dataset.page = key; fitHeads(); cut();
     const g = key === 'game' && D.games.find(x => x.slug === arg), p = key === 'update' && D.posts.find(x => x.slug === arg);
     document.title = g ? `${g.title} · ${code(g)} · Withdrawal Gaming` : p ? `${p.title} · Withdrawal Gaming` : window.WG_LEGAL[key] ? `${window.WG_LEGAL[key].title.replace(/\.$/, '')} · Withdrawal Gaming` : key === 'home' ? TITLES.home : `${TITLES[key] || 'Not found'} · Withdrawal Gaming`;

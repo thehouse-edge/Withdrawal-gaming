@@ -429,12 +429,11 @@ footer.site .tbc { color: var(--fg); }
 @media (max-width: 900px) { footer.site .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } footer.site .cols > div:first-child { grid-column: 1 / -1; } footer.site .legal { grid-template-columns: auto minmax(0, 1fr); } footer.site .legal .barcode { display: none; } }
 
 /* ---------- motion ---------- */
-main { animation: enter .5s var(--ease) both; }
-@keyframes enter { from { opacity: 0; } }
+main { min-height: 100vh; }
 .js .rv { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
 .js .rv.in { opacity: 1; transform: none; }
-.js .hero h1 .ln > span { transform: translateY(18px) rotate(1.5deg); opacity: 0; transition: transform .35s var(--ease), opacity .2s; }
-.js .hero.in h1 .ln > span { transform: none; opacity: 1; }
+.js .hero h1 .ln > span { transform: translateY(14px) rotate(1.2deg); transition: transform .35s var(--ease); }
+.js .hero.in h1 .ln > span { transform: none; }
 .js .hero h1 .ln:nth-child(2) > span { transition-delay: .09s; }
 .js .collection .release.rv:nth-child(3n+2) { transition-delay: .08s; } .js .collection .release.rv:nth-child(3n) { transition-delay: .16s; }
 @media (prefers-reduced-motion: reduce) {
