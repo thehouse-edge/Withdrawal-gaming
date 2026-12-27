@@ -22,6 +22,13 @@ window.WG = {
 
   games: [
     {
+      // DOWN BROS replaces the previous WG-005 title. Title, artwork, branding and status only: no narrative has been approved yet.
+      slug: 'down-bros', band: '#9C1236', cover: null, lot: '005', title: 'DOWN BROS', status: 'in-development', alt: false,
+      theme: null, world: null, palette: [], short: null, description: null, characters: [], direction: null,
+      specs: { grid: null, maxWin: null, rtp: null, volatility: null, features: null, release: null, devices: null },
+      demo: false,
+    },
+    {
       slug: 'sinners', band: '#7A1216', cover: null, lot: '001', title: 'SINNERS', status: 'in-development', featured: true, alt: true,
       theme: 'Religious satire', world: 'Candlelit gothic cathedral, stained glass, heaven and hell sharing a pew',
       palette: ['#9E1A1A', '#E8B53A', '#F3E2C0'],
@@ -75,13 +82,6 @@ window.WG = {
         ['Big Ron', 'Aviators, chest hair, gold watch, gold chain. Leaning back in the convertible like he invented it.'],
       ],
       direction: 'Synth-sunset oranges and magentas, palm silhouettes and art-deco hotels, with a glossy red car filling the frame. Affectionate satire of reinvention.',
-      specs: { grid: null, maxWin: null, rtp: null, volatility: null, features: null, release: null, devices: null },
-      demo: false,
-    },
-    {
-      // DOWN BROS replaces the previous WG-005 title. Title, artwork, branding and status only: no narrative has been approved yet.
-      slug: 'down-bros', band: '#9C1236', cover: null, lot: '005', title: 'DOWN BROS', status: 'in-development', alt: false,
-      theme: null, world: null, palette: [], short: null, description: null, characters: [], direction: null,
       specs: { grid: null, maxWin: null, rtp: null, volatility: null, features: null, release: null, devices: null },
       demo: false,
     },

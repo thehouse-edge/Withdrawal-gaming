@@ -100,7 +100,7 @@
   /* ---------------- views ---------------- */
   const V = {};
   V.home = () => {
-    const f = D.games[0];
+    const f = D.games.find(g => g.slug === 'sinners'); // flagship, independent of display order
     return `
     <section class="hero" aria-labelledby="hero-h">
       <div class="wrap">
