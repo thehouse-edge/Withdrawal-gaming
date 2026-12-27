@@ -509,7 +509,7 @@ main { min-height: 100vh; }
    Barlow Condensed Black Italic shouts. Bowlby One SC delivers the punchline.
    ===================================================================== */
 body::before { opacity: .13; }                                   /* photocopier grain */
-::selection { background: var(--ink); color: var(--bone); box-shadow: 8px 8px 0 var(--lilac); color: var(--dark); }
+::selection { background: var(--acid); color: var(--dark); }
 body { font-kerning: normal; }
 
 h1, h2, h3 { font: italic 900 1em/.92 var(--cond); letter-spacing: -.005em; text-transform: uppercase; text-wrap: balance; }
@@ -758,7 +758,7 @@ p { text-wrap: pretty; } .tl span, .rtl span, .stake { text-wrap: balance; }
 /* prose, desks, forms */
 .prose h2 { font: italic 900 clamp(38px, 4.2vw, 60px)/.9 var(--cond); letter-spacing: -.005em; margin: var(--sp-8) 0 var(--sp-4); } .prose h3 { font-size: 26px; margin: var(--sp-6) 0 var(--sp-3); } .prose p { margin-bottom: var(--sp-4); }
 .def { margin-bottom: var(--sp-7); } .def .w { font: 400 clamp(26px, 3vw, 40px)/1 var(--punch); letter-spacing: 0; }
-.prose .manifesto { font: italic 900 clamp(28px, 2.9vw, 40px)/1 var(--cond); letter-spacing: 0; text-transform: uppercase; background: var(--acid); padding: var(--sp-6); border: 3px solid var(--dark); transform: rotate(-1deg); max-width: none; margin: var(--sp-7) 0; } .prose .closing { font: italic 900 clamp(32px, 3.4vw, 48px)/.95 var(--cond); letter-spacing: 0; text-transform: uppercase; max-width: 24ch; margin: var(--sp-7) 0 0; }
+.prose .manifesto { font: italic 900 clamp(28px, 2.9vw, 40px)/1 var(--cond); letter-spacing: 0; text-transform: uppercase; background: var(--ink); color: var(--bone); box-shadow: 8px 8px 0 var(--lilac); padding: var(--sp-6); border: 3px solid var(--dark); transform: rotate(-1deg); max-width: none; margin: var(--sp-7) 0; } .prose .closing { font: italic 900 clamp(32px, 3.4vw, 48px)/.95 var(--cond); letter-spacing: 0; text-transform: uppercase; max-width: 24ch; margin: var(--sp-7) 0 0; }
 .gloss dt { font: italic 900 24px/1 var(--cond); text-transform: uppercase; margin-top: var(--sp-5); } .gloss dd { margin-top: var(--sp-2); }
 .desks { margin-bottom: var(--sp-8); } .desks div { padding: var(--sp-4) 0; align-items: center; } .desks h3 { font: italic 900 clamp(28px, 2.5vw, 36px)/.95 var(--cond); letter-spacing: 0; } .desks .tbc { justify-self: start; }
 .two > div > .h { font: italic 900 clamp(40px, 4.2vw, 60px)/.9 var(--cond); margin: 0; } .two > div > .h + p { margin: var(--sp-4) 0 0; }
