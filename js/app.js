@@ -18,7 +18,7 @@
 
   /* artwork: one function decides which file a cover uses (see data.js ARTWORK SWAP) */
   function cover(g, sizes = '(max-width: 900px) 46vw, 400px', eager = false, cls = '') {
-    const a = g.cover ? `src="${esc(g.cover)}"` : `src="assets/games/${art(g)}_960w.webp?v=4.0" srcset="assets/games/${art(g)}_480w.webp?v=4.0 480w, assets/games/${art(g)}_960w.webp?v=4.0 960w" sizes="${sizes}"`;
+    const a = g.cover ? `src="${esc(g.cover)}"` : `src="assets/games/${art(g)}_960w.webp?v=5.2" srcset="assets/games/${art(g)}_480w.webp?v=5.2 480w, assets/games/${art(g)}_960w.webp?v=5.2 960w" sizes="${sizes}"`;
     return `<img ${a} alt="${esc(altText(g))}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} width="960" height="1312" decoding="async" ${cls ? `class="${cls}"` : ''}>`;
   }
   function barcode(str, h = 30) {
@@ -27,8 +27,21 @@
     return `<span class="barcode"><svg viewBox="0 0 ${x} ${h}" fill="currentColor" aria-hidden="true">${bars}</svg><span>${esc(str)}</span></span>`;
   }
   /* stickers and handwriting: decoration only, always hidden from assistive tech */
-  const sticker = (t, st = '') => `<span class="sticker" aria-hidden="true" ${st ? `style="${st}"` : ''}>${t}</span>`;
-  const burst = (t, fill = 'var(--accent)') => { const p = []; for (let i = 0; i < 36; i++) { const r = i % 2 ? 39 : 49, k = i * Math.PI / 18; p.push(`${(50 + r * Math.cos(k)).toFixed(1)},${(50 + r * Math.sin(k)).toFixed(1)}`); } return `<span class="burst" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon points="${p.join(' ')}" fill="${fill}" stroke="var(--dark)" stroke-width="1.6"/></svg><b>${t}</b></span>`; };
+  const stk = (kind, html, cls = '') => `<span class="stk stk-${kind} ${cls}" aria-hidden="true">${html}</span>`;
+  const strip = t => stk('strip', `<span><i></i><b>${t}</b></span>`);
+  const scallop = (n, r1, r2) => { let d = ''; for (let i = 0; i < n; i++) { const a = i * 2 * Math.PI / n, b = a + Math.PI / n, c = b + Math.PI / n; const p = (r, k) => `${(60 + r * Math.cos(k)).toFixed(1)} ${(60 + r * Math.sin(k)).toFixed(1)}`; d += `${i ? '' : 'M' + p(r1, a)}Q${p(r2, b)} ${p(r1, c)}`; } return d + 'Z'; };
+  /* a quality seal whose tick has missed the box */
+  const seal = () => stk('round', `<svg viewBox="0 0 120 120"><path d="${scallop(22, 54, 62)}" fill="var(--ink)" stroke="var(--paper)" stroke-width="3"/><circle cx="60" cy="60" r="29" fill="none" stroke="var(--paper)" stroke-width="1.5"/><path id="seal-a" d="M24.500 60a35.500 35.500 0 0 1 71 0" fill="none"/><path id="seal-b" d="M15.500 60a44.500 44.500 0 0 0 89 0" fill="none"/><g fill="var(--paper)" text-anchor="middle" font-family="Bowlby One SC" font-size="12.5"><text><textPath href="#seal-a" startOffset="50%" textLength="106">QUESTIONABLE</textPath></text><text><textPath href="#seal-b" startOffset="50%">AT BEST.</textPath></text></g><rect x="46" y="50" width="22" height="22" fill="none" stroke="var(--paper)" stroke-width="4"/><path d="M66 58l9 9 14-22" fill="none" stroke="var(--acid)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+  const poison = () => stk('round', `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="var(--lilac)" stroke="#fff" stroke-width="4"/><g fill="var(--ink)" text-anchor="middle" font-family="Bowlby One SC"><text x="60" y="44" font-size="17">CHOOSE</text><text x="60" y="66" font-size="21">YOUR</text><text x="60" y="87" font-size="18">POISON.</text></g></svg>`);
+  /* one label per game, stuck to the bottom edge of its own cover */
+  const LABEL = {
+    sinners: () => stk('cut', '<span>God is<br>watching.</span>', 'stk-sinners'),
+    sniffers: () => stk('tape', '<span>For legal reasons, sugar.</span>', 'stk-sniffers'),
+    braindead: () => stk('plu', `<svg viewBox="0 0 120 96"><ellipse cx="60" cy="48" rx="58" ry="46" fill="var(--acid)" stroke="#fff" stroke-width="4"/><path id="plu-arc" d="M17 50a43 32 0 0 1 86 0" fill="none"/><g fill="var(--ink)" text-anchor="middle"><text font-family="Bowlby One SC" font-size="10"><textPath href="#plu-arc" startOffset="50%">100% ORGANIC</textPath></text><text x="60" y="56" font-family="Barlow Condensed" font-style="italic" font-weight="900" font-size="27">BRAIN ROT.</text></g><path d="M30 66h60" stroke="var(--ink)" stroke-width="2.500"/></svg>`, 'stk-braindead'),
+    'pig-business': () => stk('label', '<span><i>Council approval<br>pending.</i></span>', 'stk-pig-business'),
+    'false-profits': () => stk('tag', '<span>Tax<br>exempt.</span>', 'stk-false-profits'),
+  };
+  const label = g => LABEL[g.slug] ? LABEL[g.slug]() : '';
   const scrawl = t => `<span class="scrawl hand" aria-hidden="true"><span>${t}</span><svg viewBox="0 0 62 52"><path d="M3 8c14-7 38-2 44 30M33 28l14 13 11-17"/></svg></span>`;
   const fit = t => t.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').length;
 
@@ -54,8 +67,8 @@
     <div class="sub-body"><p>${z.para}</p><p class="rl">Recorded remarks:</p><ul>${z.remarks.map(r => `<li>${r}</li>`).join('')}</ul></div></div>`; };
 
   /* ---------------- shared blocks ---------------- */
-  const release = (g, eager) => `<a class="release rv" href="#game-${g.slug}"><div class="slot">${cover(g, undefined, eager)}</div>
-    <div class="tag"><span class="mono">${code(g)}</span><h3>${g.title}</h3>${stamp(g.status)}<p${nar(g).headline ? '' : ' aria-hidden="true"'}>${nar(g).headline || '&nbsp;'}</p></div></a>`;
+  const release = (g, eager, stuck) => `<a class="release rv" href="#game-${g.slug}"><div class="slot">${cover(g, '(max-width: 900px) 46vw, 430px', eager)}${stamp(g.status)}${stuck ? label(g) : ''}</div>
+    <div class="tag"><h3>${g.title}</h3><span class="mono">${code(g)}</span></div></a>`;
   const specRows = g => {
     const s = g.specs;
     return [['Grid', s.grid], ['RTP', s.rtp], ['Volatility', s.volatility], ['Maximum win', s.maxWin], ['Bonus features', s.features], ['Release date', s.release, 'Not announced'], ['Devices', s.devices], ['Availability', 'Intended: Stake, subject to platform approval'], ['Demo', g.demo ? 'Available' : null, 'Not available yet']]
@@ -64,14 +77,13 @@
   const pil = (g, titled) => `<div class="pil"><div class="ph"><span>${titled ? '' : 'The small print, '}${code(g)}</span><span>${STATUS[g.status][0]}</span></div>
     <table><caption class="sr">${esc(g.title)} specification</caption>${specRows(g)}</table>
     <div class="pf"><span>Figures are published only once verified in approved game documentation. TBC means to be confirmed.</span>${barcode(code(g))}</div></div>`;
-  const opener = (c, title, label, text, extra = '') => `<div class="opener rv"><div><p class="code">${c}</p><h2>${title}</h2></div><aside><b>${label}</b>${text}${extra}</aside></div>`;
   const tape = (items, cls = '') => `<div class="tape ${cls}" aria-hidden="true"><div class="track">${Array(2).fill(items.map(t => `<span>${t}</span>`).join('')).join('')}</div></div>`;
-  const ledger = (list, thumbs = true) => `<table class="ledger rv"><caption class="sr">Development status of every release</caption><thead><tr><th>Cat. no.</th><th>Release</th><th class="x">Classification</th><th>Status</th><th class="x">Release date</th></tr></thead><tbody>
-    ${list.map(g => `<tr><td class="mono">${code(g)}</td><td class="t"><a href="#game-${g.slug}">${thumbs ? cover(g, '54px') : ''}${g.title}</a></td><td class="x">${nar(g).classification || tbc(null)}</td><td>${stamp(g.status)}</td><td class="x mono">Not announced</td></tr>`).join('')}</tbody></table>`;
+  const ledger = (list, full = true) => `<table class="ledger rv"><caption class="sr">Development status of every release</caption><thead><tr><th>Cat. no.</th><th>Release</th><th class="x">Classification</th><th>Status</th>${full ? '<th class="x">Release date</th>' : ''}</tr></thead><tbody>
+    ${list.map(g => `<tr><td class="mono">${code(g)}</td><td class="t"><a href="#game-${g.slug}">${full ? cover(g, '54px') : ''}${g.title}</a></td><td class="x">${nar(g).classification || tbc(null)}</td><td>${stamp(g.status)}</td>${full ? '<td class="x mono">Not announced</td>' : ''}</tr>`).join('')}</tbody></table>`;
   const index = list => `<div class="index">${list.map(p => `<a class="entry rv" href="#update-${p.slug}"><span class="k">${p.kind}<br><span class="stamp tbd">Draft · date TBC</span></span><h3>${esc(p.title)}</h3><p>${esc(p.dek)}</p></a>`).join('')}</div>`;
-  const faq = () => `<div class="faq"><div class="rv"><p class="kick">Go on then, ask</p><h2><span class="alt">Stupid</span><br>questions</h2><p>Frequently asked questions, answered plainly.</p></div>
+  const faq = () => `<div class="faq"><div class="rv"><h2><span class="alt">Stupid</span><br>questions</h2><p>Frequently asked questions, answered plainly.</p></div>
     <div class="rv">${D.faq.map(([q, a], i) => `<details><summary><span class="mono">Q.${String(i + 1).padStart(2, '0')}</span>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></div>`;
-  const head = (c, h, p) => `<section class="page-head ht"><div class="wrap"><div><p class="code">${c}</p><h1 id="page-h"${fit(h) > 15 ? ' class="wide"' : ''}>${h}</h1>${p ? `<p>${p}</p>` : ''}</div></div></section>`;
+  const head = (h, p, extra = '') => `<section class="page-head"><div class="wrap"><div><h1 id="page-h"${fit(h) > 15 ? ' class="wide"' : ''}>${h}</h1>${p ? `<p>${p}</p>` : ''}</div></div>${extra}</section>`;
 
 
   /* exclusive distribution: replaces trade/partner sections (V2.1) */
@@ -81,8 +93,8 @@
       <tr><th scope="row">Model</th><td>Exclusive distribution (intended)</td></tr><tr><th scope="row">Substitution</th><td>Not permitted</td></tr>
       <tr><th scope="row">Status</th><td>In development. Not yet submitted or approved</td></tr></table>
     <div class="pf"><span>No generic substitute.</span>${barcode('WG-ONLY-ON-STAKE')}</div></div>`;
-  const only = () => `<section class="only ht" aria-labelledby="only-h"><div class="wrap">
-      <div class="rv"><p class="kick">If they ever say yes</p><h2 id="only-h">Exclusively.<br>On Stake. <span class="alt">Eventually, if approved.</span></h2>
+  const only = () => `<section class="only" aria-labelledby="only-h"><div class="wrap">
+      <div class="rv say"><h2 id="only-h"><span class="ol">Exclusively.</span> <span class="ol">On Stake.</span> <span class="alt">Eventually, if approved.</span></h2>
         <p class="sub">Status: intended distribution. Not yet submitted or approved.</p>
         <p>Our games are being developed for exclusive distribution on Stake through Stake Engine, subject to platform approval. One lobby, one community, one place to find them. No aggregators, no generic substitutes.</p></div>
       <div class="rv">${script()}<div class="cta">${stakeBtn('Intended for Stake — coming soon', 'lg')}<p>Our games are not on Stake yet. Nothing has been submitted or approved.</p></div></div>
@@ -98,46 +110,33 @@
     const f = D.games.find(g => g.slug === 'sinners'); // flagship, independent of display order
     return `
     <section class="hero" aria-labelledby="hero-h">
-      <div class="wrap">
-        <div class="meta" aria-label="Studio facts"><span>No adult supervision</span><span>Six releases in the lab</span><span>Intended for Stake</span><span>18+ only</span></div>
-        <div class="body">
-          <div>
-            <h1 id="hero-h"><span class="ln"><span>Not as</span></span><span class="ln"><span>prescribed<span class="stop">.</span></span></span></h1>
-            <div class="info"><p class="lede">An independent studio making slot games with characters, plots and a questionable sense of humour. Labelled honestly. Intended for exclusive release on Stake, subject to platform approval.</p>
-            <div class="ctas"><a class="btn solid" href="#games">The collection</a><a class="btn" href="#only-on-stake">Only on Stake (intended)</a></div></div>
+      <div class="wrap"><div class="body">
+        <h1 id="hero-h"><span class="ln"><span>Not as</span></span> <span class="ln"><span>prescribed<span class="stop">.</span></span></span></h1>
+        <div class="info"><p class="lede">An independent studio making slot games with characters, plots and a questionable sense of humour. Labelled honestly. Intended for exclusive release on Stake, subject to platform approval.</p>
+          <div class="ctas"><a class="btn solid" href="#games">The collection</a><a class="btn" href="#only-on-stake">Only on Stake (intended)</a></div></div>
+        <div class="stage">
+          <div class="capsule">
+            ${capsuleVideo()}
           </div>
-          <div class="stage">
-            ${scrawl('Legal made us<br>add this')}
-            <div class="capsule">
-              ${capsuleVideo()}
-            </div>
-            <div class="rx" aria-label="Studio label">
-              <div class="perf" aria-hidden="true"></div>
-              <div class="in"><div class="top"><span>Warning</span><span>WG-02</span></div>
-                <strong>Contains bad decisions</strong>
-                <span>Also contains 6 original slot releases<br>Status: concept &amp; development</span>
-                <div class="warn">Keep out of reach of children. 18+ only.</div>
-                <div class="foot">${barcode('WG-02-2026')}<span>Side effects<br>may vary.</span></div></div>
-            </div>
-            ${burst('<i>18+</i>Sorry, mum')}
-          </div>
+          <div class="rx" aria-label="Studio label"><div class="in"><div class="top"><span>Warning</span><span>WG-02</span></div>
+            <strong>Contains bad decisions</strong><div class="warn">Keep out of reach of children. 18+ only.</div></div></div>
         </div>
-      </div>
-      <div class="wrap signoff" aria-hidden="true">${WORDMARK}</div>
+      </div></div>
+      ${strip('We were advised against this.')}
     </section>
-    ${tape(['Bad decisions, beautifully drawn', 'Six releases in the lab', 'Intended for Stake', '18+', 'Not as prescribed', 'Sorry, mum'])}
+    ${tape(['Bad decisions, beautifully drawn', 'Six releases in the lab', 'Intended for Stake', '18+', 'Not as prescribed'])}
 
-    <section class="wrap" aria-labelledby="col-h">
-      ${opener('None of them are role models', '<span id="col-h">The collection</span>', 'Games', 'Six original releases, each with its own world and cast. All are concepts or in development: nothing here is live or available to play.', '<p><a class="link" href="#games">Filter the full collection</a></p>')}
-      <div class="collection">${D.games.map((g, i) => release(g, i < 3)).join('')}</div>
+    <section class="wrap s-col" aria-labelledby="col-h">
+      <div class="mast cq rv"><h2 id="col-h"><span class="ol">The</span> <span class="fit">collection</span></h2>${poison()}
+        <div class="row"><div><p>Six original releases, each with its own world and cast. All are concepts or in development: nothing here is live or available to play.</p><p><a class="link" href="#games">Filter the full collection</a></p></div></div></div>
+      <div class="collection">${D.games.map((g, i) => release(g, i < 3, g.slug === 'braindead' || g.slug === 'pig-business')).join('')}</div>
     </section>
 
     <section class="spot g-${f.slug}" style="--band:${f.band}" aria-labelledby="spot-h">
       <div class="wrap">
-        <div><a class="art" href="#game-${f.slug}" aria-label="${f.title} release sheet">${cover(f, '(max-width: 860px) 320px, 480px')}${sticker('Not suitable for church')}</a><div class="lot" aria-hidden="true"><strong>Lot ${f.lot} · Flagship</strong><span>Grid 5×5 proposed<br>Release date not announced</span>${barcode(code(f))}</div></div>
+        <div><a class="art" href="#game-${f.slug}" aria-label="${f.title} release sheet">${cover(f, '(max-width: 860px) 320px, 480px')}${label(f)}</a><div class="lot" aria-hidden="true"><strong>Lot ${f.lot} · Flagship</strong><span>Grid 5×5 proposed<br>Release date <i class="redact">not known</i></span>${barcode(code(f))}</div><p class="closer">${nar(f).story.at(-1)}</p></div>
         <div class="copy rv">
-          <p class="kick">The flagship. God help us.</p>
-          <h2 id="spot-h">${f.title}</h2>
+          <h2 id="spot-h" class="block">${f.title}</h2>
           <p class="tl">${f.taglines.map(t => `<span>${t}</span>`).join('')}</p>
           <div class="story">${nar(f).story.map(x => `<p>${x}</p>`).join('')}</div>
           ${pil(f)}
@@ -146,16 +145,16 @@
       </div>
     </section>
 
-    <section class="wrap lab" aria-labelledby="lab-h">
-      ${opener('Allegedly working on it', '<span id="lab-h">In the lab</span>', 'In development', 'Where every release stands. Dates appear when they are real, not before.')}
+    <section class="wrap s-lab" aria-labelledby="lab-h">
+      <div class="side-head rv"><h2 id="lab-h"><span class="ol">In the</span> <span class="hl">lab${seal()}</span></h2><p>Where every release stands. Dates appear when they are real, not before.</p></div>
       ${ledger(D.games, false)}
     </section>
 
-    <section class="band-lilac ht" aria-labelledby="formula-h"><div class="wrap">
-      ${opener('Made by questionable people', '<span id="formula-h">The <span class="alt">formula</span></span>', 'Studio', 'What goes into a Withdrawal Gaming release, and what we leave out.').replace('opener rv', 'opener flip rv')}
+    <section class="s-form" aria-labelledby="formula-h"><div class="wrap">
       <div class="formula">
-        <div class="rv">
-          <p class="statement">We start with a <span class="nb"><em>cast</em>,</span> not a coin.</p>
+        <div class="say rv">
+          <h2 id="formula-h">The formula</h2>
+          <p class="statement"><span>We start</span> <span>with a <em>cast</em>,</span> <span>not a <s>coin<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M2 26C22 15 41 29 58 17S86 12 98 20M6 33C35 21 66 30 95 11"/></svg></s>.</span></p>
           <div class="cols">
             <p>Most lobbies run on gold coins, gemstones and the same three ancient gods. We would rather draw a detective bloodhound and three pigs in property development.</p>
             <p>Every release starts as a premise you could pitch as a cartoon. Mechanics come next, and they have to earn their place. Nothing goes public until it is verified.</p>
@@ -174,8 +173,8 @@
 
     ${only()}
 
-    <section class="wrap" aria-labelledby="se-h">
-      ${opener('We talk too much', '<span id="se-h">Side effects</span>', 'News', 'Studio announcements, development notes and the occasional confession.').replace('opener rv', 'opener verm rv')}
+    <section class="wrap s-news" aria-labelledby="se-h">
+      <div class="mast rv"><h2 id="se-h" class="reg">Side effects</h2><p>Studio announcements, development notes and the occasional confession.</p></div>
       ${index(D.posts)}
     </section>
 
@@ -185,7 +184,7 @@
   let filt = { status: 'all', theme: 'all', q: '' };
   V.games = () => {
     const themes = D.games.map(g => nar(g).classification).filter(Boolean);
-    return head('None of them are role models', 'The collection', 'Six original releases, each with its own world. All are concepts or in development: nothing listed here is live or released.') + `
+    return head('<span class="ol">The</span> collection', 'Six original releases, each with its own world. All are concepts or in development: nothing listed here is live or released.') + `
     <section class="wrap sec">
       <div class="filters" role="search">
         ${[['all', 'All'], ['in-development', 'In development'], ['concept', 'Concept'], ['released', 'Released']].map(([v, t]) => `<button class="chip" type="button" data-status="${v}" aria-pressed="${filt.status === v}">${t}</button>`).join('')}
@@ -214,11 +213,11 @@
         <div class="wrap">
           <div>
             <p class="crumb"><a href="#games">The collection</a><span aria-hidden="true">/</span><span>Batch ${nar(g).batch}</span>${nar(g).classification ? `<span aria-hidden="true">/</span><span>Classification: ${nar(g).classification}</span>` : ''}</p>
-            <h1 id="page-h">${g.title}</h1>
+            <h1 id="page-h" class="block">${g.title}</h1>
             ${nar(g).headline ? `<p class="tl"><span>${nar(g).headline}</span></p>` : ''}
             <div class="facts">${stamp(g.status)}<span>Release date: not announced</span><span>Demo: not available yet</span></div>
           </div>
-          <div class="art">${cover(g, '(max-width: 860px) 290px, 470px', true)}</div>
+          <div class="art">${cover(g, '(max-width: 860px) 290px, 470px', true)}${label(g)}</div>
         </div>
       </header>
       <div class="wrap rbody">
@@ -249,7 +248,7 @@
     </article>`;
   };
 
-  V.studio = () => head('Made by questionable people', 'The <span class="alt">formula</span>', 'An independent studio for original slot games with their own worlds, characters and running jokes.') + `
+  V.studio = () => head('The <span class="alt">formula</span>', 'An independent studio for original slot games with their own worlds, characters and running jokes.', stk('tape', '<span>No adult supervision.</span>')) + `
     <section class="wrap sec two">
       <div class="prose">
         ${definition()}
@@ -278,11 +277,11 @@
     <section class="wrap">${faq()}</section>
     <section class="wrap sec"><div class="prose">${more('Glossary', `<dl class="gloss">${W.glossary.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>`)}<p class="closing">${W.closing}</p></div></section>`;
 
-  V['coming-soon'] = () => head('Allegedly working on it', 'In the lab', 'Development status for every release. Dates appear when they are real, not before.') + `<section class="wrap sec">${ledger(D.games)}</section>`;
-  V.updates = () => head('We talk too much', 'Side effects', 'Studio announcements, development notes and behind-the-scenes. Occasionally confessions. Drafts are marked as drafts.') + `<section class="wrap sec">${index(D.posts)}</section>`;
+  V['coming-soon'] = () => head('<span class="ol">In the</span> lab', 'Development status for every release. Dates appear when they are real, not before.') + `<section class="wrap sec">${ledger(D.games)}</section>`;
+  V.updates = () => head('<span class="reg">Side effects</span>', 'Studio announcements, development notes and behind-the-scenes. Occasionally confessions. Drafts are marked as drafts.') + `<section class="wrap sec">${index(D.posts)}</section>`;
   V.update = slug => {
     const p = D.posts.find(x => x.slug === slug); if (!p) return null;
-    return head(p.kind, esc(p.title), esc(p.dek)) + `<section class="wrap sec prose"><div class="draft"><span class="stamp tbd">Draft</span><span>Publication date to be confirmed. Copy subject to owner approval.</span></div>${p.body.map(b => `<p>${esc(b)}</p>`).join('')}<p><a class="btn sm" href="#updates">All side effects</a></p></section>`;
+    return head(esc(p.title), esc(p.dek)) + `<section class="wrap sec prose"><div class="draft"><span class="stamp tbd">Draft</span><span>Publication date to be confirmed. Copy subject to owner approval.</span></div>${p.body.map(b => `<p>${esc(b)}</p>`).join('')}<p><a class="btn sm" href="#updates">All side effects</a></p></section>`;
   };
 
   const opts = a => a.map(o => `<option>${o}</option>`).join('');
@@ -299,7 +298,7 @@
     </form>`;
   }
 
-  V['only-on-stake'] = () => head('If they ever say yes', 'Only on Stake (intended)', 'One studio. One intended platform. Nobody has said yes yet.') + `
+  V['only-on-stake'] = () => head('Only on Stake <span class="ol">(intended)</span>', 'One studio. One intended platform. Nobody has said yes yet.') + `
     <section class="wrap sec two">
       <div class="prose">
         <h2>Our distribution, plainly</h2>
@@ -316,7 +315,7 @@
 
   V.contact = () => {
     const e = v => v ? `<a class="link" href="mailto:${esc(v)}">${esc(v)}</a>` : '<span class="tbc">Address to be confirmed</span>';
-    return head('Be nice. Or do not.', 'Say hello', 'Pick the right desk.') + `
+    return head('Say <span class="ol">hello</span>', 'Pick the right desk.') + `
     <section class="wrap sec">
       <div class="desks">
         <div><h3>General</h3><p>Questions about the studio.</p>${e(C.contactEmail)}</div>
@@ -330,12 +329,12 @@
     </section>`;
   };
 
-  for (const [k, p] of Object.entries(window.WG_LEGAL)) V[k] = () => head('The serious bit', p.title, p.lede) + `<section class="wrap sec"><div class="prose">
+  for (const [k, p] of Object.entries(window.WG_LEGAL)) V[k] = () => head(p.title, p.lede) + `<section class="wrap sec"><div class="prose">
       <div class="draft"><span class="stamp tbd">Draft</span><span>${p.draft || 'Company jurisdiction, legal structure and licensing status are not yet confirmed. Text marked as to be confirmed must be completed and reviewed by qualified counsel before publication.'}</span></div>
       ${p.body}</div>
       <nav class="legal-nav" aria-label="Legal documents">${Object.entries(window.WG_LEGAL).map(([kk, pp]) => `<a href="#${kk}" ${kk === k ? 'aria-current="page"' : ''}>${pp.short}</a>`).join('')}</nav></section>`;
 
-  V.notfound = () => head('You look lost', 'Discontinued', 'This page has been withdrawn, or never existed.') + `<section class="wrap sec"><a class="btn solid" href="#home">Back to the homepage</a></section>`;
+  V.notfound = () => head('Discontinued', 'This page has been withdrawn, or never existed.') + `<section class="wrap sec"><a class="btn solid" href="#home">Back to the homepage</a></section>`;
 
   /* ---------------- motion: reveal on scroll ---------------- */
   let io;
@@ -381,14 +380,14 @@
      Section and page heads use the whole line; game titles use their longest word */
   function fitHeads() {
     const run = (sel, width) => { const hs = $$(sel); hs.forEach(h => { h.style.fontSize = '100px'; h.style.width = width; }); const w = hs.map(h => h.getBoundingClientRect().width / 100); hs.forEach((h, i) => { h.style.fontSize = h.style.width = ''; h.style.setProperty('--k', w[i].toFixed(3)); }); };
-    run('.opener h2, .page-head h1:not(.wide)', 'max-content'); run('.rhead h1', 'min-content');
+    run('.fit, .page-head h1:not(.wide)', 'max-content'); run('.rhead h1', 'min-content');
   }
   if (document.fonts) Promise.all([document.fonts.load("italic 900 100px 'Barlow Condensed'"), document.fonts.load("100px 'Bowlby One SC'")]).then(fitHeads);
   /* page cut: a torn sheet pulled off the new page. The page is already there; nothing waits for it */
   let cuts = -1;
   function cut() {
     if (++cuts === 0) return;
-    const w = $('.wipe'); w.style.setProperty('--cut', ['var(--acid)', 'var(--accent)', 'var(--lilac)'][cuts % 3]);
+    const w = $('.wipe'); w.style.setProperty('--cut', ['var(--ink)', 'var(--acid)', 'var(--lilac)'][cuts % 3]);
     w.classList.remove('go'); w.offsetWidth; w.classList.add('go'); w.onanimationend = () => w.classList.remove('go');
   }
   /* the mousetrap (js/trap.js): fetched only when it is about to be seen */
@@ -397,7 +396,7 @@
     figure?.destroy(); figure = null;
     const el = $('[data-trap]'); if (!el) return;
     const go = () => { if (el.isConnected && !figure && window.WG_TRAP) figure = window.WG_TRAP(el); };
-    const load = () => { if (window.WG_TRAP) return go(); const s = document.createElement('script'); s.src = 'js/trap.js?v=4.0'; s.onload = go; document.head.append(s); };
+    const load = () => { if (window.WG_TRAP) return go(); const s = document.createElement('script'); s.src = 'js/trap.js?v=5.2'; s.onload = go; document.head.append(s); };
     if (!('IntersectionObserver' in window)) return load();
     const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '400px' }); o.observe(el);
   }
@@ -452,11 +451,12 @@
   if (local.get('wg-18')) $('.strip .age-note')?.remove();
   $('.strip button')?.addEventListener('click', () => { local.set('wg-18', '1'); $('.strip .age-note').remove(); });
   const live = C.social.filter(s => s.url);
-  $('#social').innerHTML = live.length ? live.map(s => `<li><a href="${esc(s.url)}">${s.name}</a></li>`).join('') : `<li>${C.social.map(s => s.name).join(' · ')}</li><li style="opacity:.7">Handles coming soon</li>`;
+  $('#social').innerHTML = live.length ? live.map(s => `<li><a href="${esc(s.url)}">${s.name}</a></li>`).join('') : `<li>${C.social.map(s => s.name).join(', ')}</li><li style="opacity:.7">Handles coming soon</li>`;
   const co = ['legalName', 'regNumber', 'address', 'jurisdiction'].map(k => C.company[k]).filter(Boolean);
   $('#co').textContent = co.length ? co.join(', ') : 'registered name, number, address and jurisdiction to be confirmed.';
   $('#yr').textContent = new Date().getFullYear();
   { const a = $('#play-stake'); a.href = STAKE; a.setAttribute('aria-label', 'Intended for Stake — coming soon (opens stake.com in a new tab; Withdrawal Gaming releases are not available yet and have not been submitted or approved)'); }
+  $('footer .big').insertAdjacentHTML('beforeend', stk('tape', '<span>HR has been notified.</span>'));
   $('#foot-bc').innerHTML = barcode('WITHDRAWAL-GAMING');
   addEventListener('hashchange', route);
   route();
