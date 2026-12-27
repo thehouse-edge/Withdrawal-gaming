@@ -18,7 +18,7 @@
 
   /* artwork: one function decides which file a cover uses (see data.js ARTWORK SWAP) */
   function cover(g, sizes = '(max-width: 900px) 46vw, 400px', eager = false, cls = '') {
-    const a = g.cover ? `src="${esc(g.cover)}"` : `src="assets/games/${art(g)}_960w.webp?v=2.6" srcset="assets/games/${art(g)}_480w.webp?v=2.6 480w, assets/games/${art(g)}_960w.webp?v=2.6 960w" sizes="${sizes}"`;
+    const a = g.cover ? `src="${esc(g.cover)}"` : `src="assets/games/${art(g)}_960w.webp?v=2.7" srcset="assets/games/${art(g)}_480w.webp?v=2.7 480w, assets/games/${art(g)}_960w.webp?v=2.7 960w" sizes="${sizes}"`;
     return `<img ${a} alt="${esc(altText(g))}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" ${cls ? `class="${cls}"` : ''}>`;
   }
   function barcode(str, h = 30) {

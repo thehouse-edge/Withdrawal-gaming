@@ -48,4 +48,4 @@ Withdrawal Gaming provider page exists, set `providerUrl`; it takes priority eve
 To restore one, set Pages to deploy from that branch, or reset `main` to its commit.
 
 ## Artwork masters
-`artwork-masters/` holds the supplied SNIFFERS, BRAINDEAD and FALSE PROFITS illustrations with the lettering area removed, so titles can be reset later. Provisional artwork, replaceable at any time.
+`artwork-masters/` holds the supplied SNIFFERS, BRAINDEAD, PIG BUSINESS and FALSE PROFITS illustrations with the lettering area removed, so titles can be reset later. Provisional artwork, replaceable at any time.
