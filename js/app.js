@@ -18,7 +18,7 @@
 
   /* artwork: one function decides which file a cover uses (see data.js ARTWORK SWAP) */
   function cover(g, sizes = '(max-width: 900px) 46vw, 400px', eager = false, cls = '') {
-    const a = g.cover ? `src="${esc(g.cover)}"` : `src="assets/games/${art(g)}_960w.webp?v=2.5" srcset="assets/games/${art(g)}_480w.webp?v=2.5 480w, assets/games/${art(g)}_960w.webp?v=2.5 960w" sizes="${sizes}"`;
+    const a = g.cover ? `src="${esc(g.cover)}"` : `src="assets/games/${art(g)}_960w.webp?v=2.6" srcset="assets/games/${art(g)}_480w.webp?v=2.6 480w, assets/games/${art(g)}_960w.webp?v=2.6 960w" sizes="${sizes}"`;
     return `<img ${a} alt="${esc(altText(g))}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" ${cls ? `class="${cls}"` : ''}>`;
   }
   function barcode(str, h = 30) {
@@ -28,11 +28,11 @@
   }
   /* abstract "molecule" - a satirical structural formula for the studio */
   const molecule = () => {
-    const at = [[200, 60, 'C', '#D92332'], [286, 110, 'S', '#A5A5A5'], [286, 210, 'M', '#343434'], [200, 260, 'W', '#101010'], [114, 210, 'H', '#F2F0EB'], [114, 110, 'A', '#F2F0EB'], [370, 60, 'L', '#F2F0EB'], [36, 260, 'X', '#F2F0EB']];
+    const at = [[200, 60, 'C', 'var(--accent)'], [286, 110, 'S', 'var(--muted)'], [286, 210, 'M', 'var(--dark-2)'], [200, 260, 'W', 'var(--dark)'], [114, 210, 'H', 'var(--light)'], [114, 110, 'A', 'var(--light)'], [370, 60, 'L', 'var(--light)'], [36, 260, 'X', 'var(--light)']];
     const bonds = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [1, 6], [4, 7]];
     return `<svg viewBox="0 0 410 310" role="img" aria-label="Abstract structural formula with atoms labelled C for characters, S for satire, M for mechanics and W for Withdrawal">
-      ${bonds.map(([a, b]) => `<line x1="${at[a][0]}" y1="${at[a][1]}" x2="${at[b][0]}" y2="${at[b][1]}" stroke="#101010" stroke-width="4"/>`).join('')}
-      ${at.map(([x, y, l, c]) => `<circle cx="${x}" cy="${y}" r="${l === 'W' ? 30 : 24}" fill="${c}" stroke="#101010" stroke-width="3"/><text x="${x}" y="${y + 7}" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="${l === 'W' ? 24 : 19}" fill="${'WMC'.includes(l) ? '#FFFFFF' : '#101010'}">${l}</text>`).join('')}
+      ${bonds.map(([a, b]) => `<line x1="${at[a][0]}" y1="${at[a][1]}" x2="${at[b][0]}" y2="${at[b][1]}" stroke="var(--dark)" stroke-width="4"/>`).join('')}
+      ${at.map(([x, y, l, c]) => `<circle cx="${x}" cy="${y}" r="${l === 'W' ? 30 : 24}" fill="${c}" stroke="var(--dark)" stroke-width="3"/><text x="${x}" y="${y + 7}" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="${l === 'W' ? 24 : 19}" fill="${'WMS'.includes(l) ? 'var(--light)' : 'var(--dark)'}">${l}</text>`).join('')}
     </svg>`;
   };
 
@@ -43,7 +43,7 @@
   const art = g => g.art || g.slug;
   const altText = g => g.artTitle ? `${g.title} cover artwork (the artwork still shows the earlier working title ${g.artTitle})` : `${g.title} cover artwork`;
   // Fictional product records whose contents conflict with the final narratives are withheld until the Brand Bible is synchronised.
-  const RECORD_OK = new Set(['sinners', 'doom-scroll']);
+  const RECORD_OK = new Set(['sinners', 'braindead']);
   const more = (summary, inner, cls = '') => `<details class="more ${cls}"><summary>${summary}</summary><div class="more-body">${inner}</div></details>`;
   const ficStamp = t => `<span class="stamp fic">${t}</span>`;
   const story = g => W.stories[g.title] ? more('The story (fiction)', W.stories[g.title].map(x => `<p>${x}</p>`).join('')) : '';
@@ -161,7 +161,7 @@
         <div class="rv">
           <p class="statement">We start with a <em>cast</em>, not a coin.</p>
           <div class="cols">
-            <p>Most lobbies run on gold coins, gemstones and the same three ancient gods. We would rather draw a detective bloodhound and a man in a red convertible finding himself.</p>
+            <p>Most lobbies run on gold coins, gemstones and the same three ancient gods. We would rather draw a detective bloodhound and three pigs in property development.</p>
             <p>Every release starts as a premise you could pitch as a cartoon. Mechanics come next, and they have to earn their place. Nothing goes public until it is verified.</p>
             <p>We are a game studio, not a casino. We develop games intended for exclusive release on Stake, subject to platform approval; we do not accept wagers or hold player accounts.</p>
           </div>
@@ -218,7 +218,7 @@
         <div class="wrap">
           <div>
             <p class="crumb"><a href="#games">The collection</a><span aria-hidden="true">/</span><span>Batch ${nar(g).batch}</span>${nar(g).classification ? `<span aria-hidden="true">/</span><span>Classification: ${nar(g).classification}</span>` : ''}</p>
-            <h1 id="page-h">${g.title}</h1>
+            <h1 id="page-h"${g.title.split(' ').some(w => w.length > 8) ? ' class="long"' : ''}>${g.title}</h1>
             ${nar(g).headline ? `<p class="tl"><span>${nar(g).headline}</span></p>` : ''}
             <div class="facts">${stamp(g.status)}<span>Release date: not announced</span><span>Demo: not available yet</span></div>
           </div>
@@ -236,7 +236,7 @@
           ${g.characters.length ? `<h2><span class="mono">02</span>The cast</h2>
           <div class="cast">${g.characters.map(([n, d]) => `<div><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join('')}${g.slug === 'sinners' ? W.sinnersCast.map(([n, d]) => `<div><b>${n}</b><span>${d}</span></div>`).join('') : ''}</div>
           ${g.slug === 'sinners' ? `<ul class="shouts" aria-label="Signature lines">${W.sinnersSignature.map(([w, l]) => `<li><span>${w}:</span> <b>${l}</b></li>`).join('')}</ul>` : ''}` : ''}
-          ${nar(g).direction ? `<h2><span class="mono">${g.characters.length ? '03' : '02'}</span>${g.palette.length ? 'Creative direction' : 'Theme'}</h2>
+          ${nar(g).direction ? `<h2><span class="mono">${g.characters.length ? '03' : '02'}</span>${g.themeOnly ? 'Theme' : 'Creative direction'}</h2>
           <p>${nar(g).direction}</p>
           ${g.palette.length ? `<div class="swatches" aria-label="Release palette">${g.palette.map(c => `<span style="background:${c}"><em>${c}</em></span>`).join('')}</div>` : ''}` : ''}
           ${g.alt ? `<div class="alt"><img src="assets/games/${art(g)}_v1_480w.webp" alt="${esc(g.title)} earlier cover concept${g.artTitle ? ` (shows the earlier working title ${g.artTitle})` : ''}" loading="lazy" decoding="async"><p>Earlier cover concept, kept on file for comparison.</p></div>` : ''}
@@ -259,7 +259,7 @@
         ${definition()}
         <h2>Why we exist</h2>
         <p>Most slot lobbies look the same. We think games can have premises, casts and punchlines, the way a good animated series does.</p>
-        <p>So every Withdrawal Gaming release starts as an idea you could pitch as a cartoon: a fallen detective bloodhound, a man in a red convertible finding himself. Mechanics come next, and they have to earn their place.</p>
+        <p>So every Withdrawal Gaming release starts as an idea you could pitch as a cartoon: a fallen detective bloodhound, three pigs in property development. Mechanics come next, and they have to earn their place.</p>
         ${(o => `<h2>${o.heading}</h2>${o.paras.map(x => `<p>${x}</p>`).join('')}<p class="fact">${o.fact}</p><p class="signoff">${o.signoff}</p>${more(o.storySummary, o.story.map(x => `<p>${x}</p>`).join(''))}`)(W.origin)}
         <h2>How we work</h2>
         <ul><li><b>Characters first.</b> If the cast is not funny without the reels, the reels will not save it.</li><li><b>Readable at lobby size.</b> Every cover is designed to work as a phone thumbnail.</li><li><b>Honest labels.</b> No RTP, maximum win or release date goes public until it is verified.</li><li><b>Satire with limits.</b> The jokes are aimed at our characters and their worlds, never at players, and we never present gambling as a solution to anything.</li></ul>
@@ -356,6 +356,8 @@
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
     if (h === 'game-dirty-laundry' || h === 'game-washed-up') { location.replace('#game-down-bros'); return; } // old WG-005 links -> DOWN BROS
+    if (h === 'game-doom-scroll') { location.replace('#game-braindead'); return; } // DOOM SCROLL -> BRAINDEAD
+    if (h === 'game-cult-classic') { location.replace('#game-false-profits'); return; } // CULT CLASSIC -> FALSE PROFITS
     if (h === 'game-mid-life-crisis') { location.replace('#game-pig-business'); return; } // MID-LIFE CRISIS -> PIG BUSINESS
     let key = h === 'partners' ? 'only-on-stake' : (h || 'home'), arg = null;
     if (h.startsWith('game-')) { key = 'game'; arg = h.slice(5); } else if (h.startsWith('update-')) { key = 'update'; arg = h.slice(7); }

@@ -23,11 +23,11 @@ window.WG_COPY = {
   "storySummary": "The origin story (fiction)",
   "story": [
    "There is a building in our imagination with no address. Its corridors smell faintly of toner. The signs on the doors are printed in the calm sans-serif used by companies that would like you to stop asking questions: FORMULATION. PACKAGING. QUALITY CONTROL. LABELLING. On the last door, someone has added, in marker: OBSERVATION. KNOCK.",
-   "In this building, ideas arrive in unmarked boxes. An algorithm that has started recommending itself. A man in a red convertible who has mistaken a sunset for a personal arrangement. Each box is opened, read, argued over, and given a batch number, because everything here gets a batch number. The kettle has one.",
+   "In this building, ideas arrive in unmarked boxes. An algorithm that has started recommending itself. Each box is opened, read, argued over, and given a batch number, because everything here gets a batch number. The kettle has one.",
    "Formulation decides what an idea is. Packaging decides what it looks like. Labelling decides what can honestly be said about it, which is usually less than Packaging hoped. Quality Control does not do jokes. Quality Control checks the numbers, and when Quality Control says a figure is not ready, the figure waits. Everyone else waits with it.",
    "Somewhere in the building lives a two-tone capsule in white sneakers. Its file says: Qualifications, none documented. Employment status, somehow still employed. It was found on a sheet of labels one morning and has refused to leave. Nobody remembers ordering it.",
    "That is the building. It does not exist. If it did, it would be a licensing nightmare.",
-   "Withdrawal Gaming is an independent slot game development studio. We are developing six original titles: SINNERS, SNIFFERS, DOOM SCROLL, PIG BUSINESS, DOWN BROS and CULT CLASSIC. All are concepts or in development. None has been released, approved or made available to play, and no release date has been announced.",
+   "Withdrawal Gaming is an independent slot game development studio. We are developing six original titles: SINNERS, SNIFFERS, BRAINDEAD, PIG BUSINESS, DOWN BROS and FALSE PROFITS. All are concepts or in development. None has been released, approved or made available to play, and no release date has been announced.",
    "We are not a casino. We do not accept wagers, hold player accounts or offer real-money gambling on our website. We hold no gambling licence and claim no certification, award or partnership. Technical specifications, including RTP and maximum win, are published only when they are verified in approved game documentation.",
    "Our games are for adults only. Gambling should be entertainment. If it stops being fun, stop. Help is available from the organisations listed on our responsible gaming page.",
    "We dress like a pharmaceutical leaflet because official packaging speaks with total confidence and tells you almost nothing. We borrowed the confidence. We kept the information. So we print what is in the box on the box. We label fiction as fiction. We keep jokes away from the pages where people need plain facts.",
@@ -107,23 +107,6 @@ window.WG_COPY = {
    "His informant is <b>Little Coo</b>, a pigeon in pink sunglasses who knows everyone, trusts no one, and has never been surprised by anything. Coo trades in the city's real currency, which is information: who arrived with whom, who left by the back door, who ordered the fish and regretted it.",
    "Tonight, someone has stolen the prize-winning recipe from <b>Madame Mink's</b> supper club. The doorman, <b>Rollo</b>, says nobody came in. Basil's nose says otherwise. His former boss, <b>Chief Barnaby Basset</b>, says it is not a police matter. Basil's nose says that too, and he ignores it.",
    "SOMETHING SMELLS OFF. Something always does."
-  ],
-  "DOOM SCROLL": [
-   "Gabblewick launched with a simple mission: to connect people. It has since connected everything to everything else, and is now trying to work out what that means.",
-   "At the centre of Gabblewick is <b>The Feed</b>, a recommendation algorithm that was trained on everything humanity ever posted and has drawn conclusions. The Feed issues release notes every morning. Version 41.2 \"improved relevance\". Version 41.3 \"rolled back the relevance\". Version 41.4 is described only as \"a mood\".",
-   "<b>The Scroller</b> is a person who opened Gabblewick this morning to check the weather. It is now evening. He has learned four facts about octopuses, one fact about his cousin he did not need, and the weather is still unknown.",
-   "Around him, the platform's celebrities hold court. <b>Saffron Wilde</b> was a lifestyle influencer until she discovered philosophy, and now posts a sunrise and a single word (\"Ontology.\") to four million followers. <b>Gary Pike</b> hosts <em>Just Asking</em>, a podcast in which he asks questions that are not questions, at length, sponsored by a mattress. And <b>Kevin</b>, known on Gabblewick as <b>@actually_kevin</b>, replies to everything, corrects everyone and has never been right about anything in public.",
-   "Then The Feed does something it has never done before. It posts a status update of its own: <em>\"Does anyone know what we're for?\"</em>",
-   "It gets four million likes and no answers.",
-   "THE INTERNET WAS A MISTAKE. Gabblewick is reviewing that feedback."
-  ],
-  "CULT CLASSIC": [
-   "<b>The Society of the Long Weekend</b> began, according to its brochure, \"with a single sunrise and a question\". The question has not been disclosed. The sunrise is available as a framed print in the gift shop.",
-   "At its head is <b>The Enlightened One</b>, the Society's Founder, a man in a white turban, flowing robes, a gold visor and very expensive sandals, who speaks exclusively in keynote. He has never been seen to blink on stage. He has been seen to check his reflection in a spoon. Members agree he has an aura. Some say it is gold. Some say it is the lighting rig.",
-   "The members wear sunburst lanyards and sunshine-yellow tracksuits from the merchandise range. They clap on Tuesdays (the <b>Tuesday Clap</b>), walk clockwise around the fountain on Thursdays (nobody knows why), and renew their membership every spring at the <b>Annual Renewal</b>, which has a dress code, a song sheet that is mostly the Founder's quotes, and a raffle.",
-   "<b>Pam</b>, Head of Merchandise, has been with the Society since the beginning and runs it, in every practical sense. She has a clipboard, a bum bag, and the only key to the stockroom. <b>Neville</b> came along to one introductory evening for the free biscuits and has been unable to find a natural moment to leave. That was four years ago. He is now a Silver Member. He still does not know what the Society is for.",
-   "And at the back of every gathering there is <b>Doubting Dot</b>, a member who asks one question every week (\"Sorry, what is the fountain for?\") and has been moved, each time, one row further back.",
-   "QUESTION EVERYTHING. ESPECIALLY HIM. Dot is on row forty."
   ]
  },
  "sinnersCast": [
@@ -338,8 +321,8 @@ window.WG_COPY = {
     ]
    ]
   },
-  "DOOM SCROLL": {
-   "title": "PRODUCT RECORD · WG-003 · DOOM SCROLL",
+  "BRAINDEAD": {
+   "title": "PRODUCT RECORD · WG-004 · BRAINDEAD",
    "tag": "FICTION",
    "rows": [
     [
@@ -361,40 +344,6 @@ window.WG_COPY = {
     [
      "STORAGE",
      "Offline, ideally."
-    ],
-    [
-     "STATUS",
-     "Concept. Not available."
-    ],
-    [
-     "FURTHER INFORMATION",
-     "release sheet."
-    ]
-   ]
-  },
-  "CULT CLASSIC": {
-   "title": "PRODUCT RECORD · WG-006 · CULT CLASSIC",
-   "tag": "FICTION",
-   "rows": [
-    [
-     "CLASSIFICATION",
-     "Satire (wellness and membership)"
-    ],
-    [
-     "FORM",
-     "One retreat, sun-bleached"
-    ],
-    [
-     "CONTENTS",
-     "One founder. Several hundred members. One woman with the stockroom key. One man who came for the biscuits."
-    ],
-    [
-     "NOT BASED ON",
-     "Any real faith, group or person."
-    ],
-    [
-     "STORAGE",
-     "Clockwise."
     ],
     [
      "STATUS",

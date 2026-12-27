@@ -36,9 +36,9 @@ window.WG_NARR = {
   "support": [],
   "direction": "Narcotics satire, compromised detectives, suspicious substances, police misconduct, questionable investigations and adult cartoon noir."
  },
- "doom-scroll": {
-  "batch": "003",
-  "title": "DOOM SCROLL",
+ "braindead": {
+  "batch": "004",
+  "title": "BRAINDEAD",
   "classification": "Digital Deterioration",
   "headline": "TERMS AND CONDITIONS APPLY.",
   "story": [
@@ -54,7 +54,7 @@ window.WG_NARR = {
   "direction": "Internet culture, influencers, conspiracy theorists, social media algorithms, misinformation, podcast culture and self-appointed online experts."
  },
  "pig-business": {
-  "batch": "004",
+  "batch": "005",
   "title": "PIG BUSINESS",
   "classification": "Corporate Corruption",
   "headline": "THREE BROTHERS. ZERO BUILDING PERMITS.",
@@ -84,7 +84,7 @@ window.WG_NARR = {
   "direction": "Property Development / Dark Fairy-Tale Satire"
  },
  "down-bros": {
-  "batch": "005",
+  "batch": "003",
   "title": "DOWN BROS",
   "classification": null,
   "headline": null,
@@ -93,9 +93,9 @@ window.WG_NARR = {
   "support": [],
   "direction": null
  },
- "cult-classic": {
+ "false-profits": {
   "batch": "006",
-  "title": "CULT CLASSIC",
+  "title": "FALSE PROFITS",
   "classification": "Commercial Enlightenment",
   "headline": "SALVATION IS A SUBSCRIPTION SERVICE.",
   "story": [

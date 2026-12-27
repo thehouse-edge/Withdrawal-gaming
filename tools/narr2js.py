@@ -5,7 +5,7 @@ and the FIRST paragraph of creative direction only (later paragraphs are interna
 import re, json, sys, html
 src = open(sys.argv[1], encoding='utf-8').read()
 src = src.split('# WEBSITE IMPLEMENTATION REQUIREMENTS')[0]
-SLUG = {'SINNERS': 'sinners', 'SNIFFERS': 'sniffers', 'DOOM SCROLL': 'doom-scroll', 'PIG BUSINESS': 'pig-business', 'DOWN BROS': 'down-bros', 'CULT CLASSIC': 'cult-classic'}
+SLUG = {'SINNERS': 'sinners', 'SNIFFERS': 'sniffers', 'BRAINDEAD': 'braindead', 'PIG BUSINESS': 'pig-business', 'DOWN BROS': 'down-bros', 'FALSE PROFITS': 'false-profits'}
 esc = lambda t: html.escape(t.strip(), quote=False)
 out = {}
 for m in re.finditer(r'^## BATCH (\d{3}) — (.+?)\n(.*?)(?=^## BATCH |\Z)', src, re.S | re.M):

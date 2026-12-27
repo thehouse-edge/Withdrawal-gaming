@@ -22,8 +22,8 @@ window.WG = {
 
   games: [
     {
-      // DOWN BROS replaces the previous WG-005 title. Title, artwork, branding and status only: no narrative has been approved yet.
-      slug: 'down-bros', band: '#9C1236', cover: null, lot: '005', title: 'DOWN BROS', status: 'in-development', alt: false,
+      // DOWN BROS replaces the previous title. Title, artwork, branding and status only: no narrative has been approved yet.
+      slug: 'down-bros', band: '#9C1236', cover: null, lot: '003', title: 'DOWN BROS', status: 'in-development', alt: false,
       theme: null, world: null, palette: [], short: null, description: null, characters: [], direction: null,
       specs: { grid: null, maxWin: null, rtp: null, volatility: null, features: null, release: null, devices: null },
       demo: false,
@@ -45,7 +45,7 @@ window.WG = {
       demo: false,
     },
     {
-      slug: 'sniffers', band: '#1E2577', cover: null, lot: '002', title: 'SNIFFERS', status: 'in-development', featured: true, alt: true,
+      slug: 'sniffers', band: '#0A5358', cover: null, lot: '002', title: 'SNIFFERS', status: 'in-development', featured: true, alt: false,
       theme: 'Dark comedy', world: 'A neon city after midnight, one table and some very bad decisions',
       palette: ['#26309A', '#E0218A', '#C7782E'],
       short: 'He used to have the best nose on the force. That was the problem.',
@@ -59,38 +59,24 @@ window.WG = {
       demo: false,
     },
     {
-      slug: 'doom-scroll', band: '#8C3412', cover: null, lot: '003', title: 'DOOM SCROLL', status: 'concept', featured: true, alt: true,
-      theme: 'Internet satire', world: 'A sagging purple sofa, a dozen open feeds and no idea what time it is',
-      palette: ['#E3641E', '#2B6FE0', '#7A2C8C'],
-      short: 'One more notification. Then sleep. Probably.',
-      description: 'He sat down for five minutes. That was three days ago. Likes, hearts, bells and autoplay keep arriving faster than he can blink, and the energy drink is doing all the heavy lifting. DOOM SCROLL is a satire of the endless feed, starring one hollow-eyed man and a phone that will not let him go.',
-      characters: [
-        ['The Scroller', 'Orange hoodie, green skin, eyes like road maps. Has not looked up since the last software update.'],
-        ['The Feed', 'Thumbs, hearts, play buttons and bells. Never finished, never quiet.'],
-      ],
-      direction: 'Phone-glow blues against a hot orange hoodie and deep purple sofa, framed by a wall of screens. Gritty comic ink. The joke is on digital obsession.',
+      // Provisional artwork, replaceable at any time. Story copy lives in narratives.js.
+      slug: 'braindead', band: '#4A2A4F', cover: null, lot: '004', title: 'BRAINDEAD', status: 'concept', featured: true, alt: false,
+      theme: null, world: null, palette: [], short: null, description: null, characters: [], direction: null,
       specs: { grid: null, maxWin: null, rtp: null, volatility: null, features: null, release: null, devices: null },
       demo: false,
     },
     {
       // Provisional artwork and copy, replaceable at any time. Website presentation only: no design, mechanics or production sign-off.
-      slug: 'pig-business', band: '#1B1B1B', cover: null, lot: '004', title: 'PIG BUSINESS', status: 'concept', alt: false,
+      slug: 'pig-business', band: '#284746', cover: null, lot: '005', title: 'PIG BUSINESS', status: 'concept', alt: false,
       theme: 'Property Development / Dark Fairy-Tale Satire', world: null, palette: [], short: null,
-      description: 'Three corrupt property developers. One highly negotiable building inspector. An entire city built on questionable foundations. Welcome to Pig Business.', metaDescription: true, characters: [], direction: null,
+      description: 'Three corrupt property developers. One highly negotiable building inspector. An entire city built on questionable foundations. Welcome to Pig Business.', metaDescription: true, themeOnly: true, characters: [], direction: null,
       specs: { grid: null, maxWin: null, rtp: null, volatility: null, features: null, release: null, devices: null },
       demo: false,
     },
     {
-      slug: 'cult-classic', band: '#46206B', cover: null, lot: '006', title: 'CULT CLASSIC', status: 'concept', alt: true,
-      theme: 'Absurd fiction', world: 'Purple clouds, a blazing sunburst and a very devoted audience',
-      palette: ['#5B2A86', '#F2B53A', '#F4EDE1'],
-      short: 'Membership is free. Leaving is complicated.',
-      description: 'He has the robes, the gold visor, the glowing medallion and a crowd of hooded followers holding candles in perfect silence. What he is actually selling remains unclear, even to him. CULT CLASSIC is an absurd comedy about charisma, conformity and the power of a really good entrance.',
-      characters: [
-        ['The Enlightened One', 'White turban, gold visor, arms spread wide and a grin of total self-belief. Backlit by his own sunburst.'],
-        ['The Faithful', 'Rows of hooded followers with candles. Very quiet. Probably fine.'],
-      ],
-      direction: 'Royal purples, candle gold and radiant light in a grand, symmetrical composition. An entirely fictional movement, not based on any real faith or organisation.',
+      // Provisional artwork, replaceable at any time. Story copy lives in narratives.js.
+      slug: 'false-profits', band: '#8A1F52', cover: null, lot: '006', title: 'FALSE PROFITS', status: 'concept', alt: false,
+      theme: null, world: null, palette: [], short: null, description: null, characters: [], direction: null,
       specs: { grid: null, maxWin: null, rtp: null, volatility: null, features: null, release: null, devices: null },
       demo: false,
     },
@@ -115,6 +101,6 @@ window.WG = {
       body: ['SINNERS is our flagship concept: a 5×5 slot about temptation, with heaven and hell competing over a golden apple.', 'We are not publishing a maximum win figure. When one has been independently verified, it will appear on the release sheet.', 'RTP, volatility and features will be published once they have been independently verified. Until then, expect artwork, characters and the occasional confession.'] },
     { slug: 'why-our-games-have-a-plot', kind: 'Behind the scenes', title: 'Why our games have a plot', date: null,
       dek: 'On characters, satire and not drawing another gold coin.',
-      body: ['Most lobbies are full of gold coins, gemstones and lightning. We prefer people: a detective bloodhound, a man in a red convertible discovering himself.', 'Every Withdrawal Gaming title starts as a premise you could pitch as a cartoon. If the characters are not funny without the reels, the reels will not save them.', 'The satire is aimed at the characters and their worlds, never at players. Our games are for adults only, and should be played responsibly.'] },
+      body: ['Most lobbies are full of gold coins, gemstones and lightning. We prefer people: a detective bloodhound, three pigs in property development.', 'Every Withdrawal Gaming title starts as a premise you could pitch as a cartoon. If the characters are not funny without the reels, the reels will not save them.', 'The satire is aimed at the characters and their worlds, never at players. Our games are for adults only, and should be played responsibly.'] },
   ],
 };

@@ -15,10 +15,10 @@ and overwrite the existing files:
 
     assets/games/sinners_480w.webp       assets/games/sinners_960w.webp
     assets/games/sniffers_480w.webp      assets/games/sniffers_960w.webp
-    assets/games/doom-scroll_480w.webp   assets/games/doom-scroll_960w.webp
+    assets/games/braindead_480w.webp   assets/games/braindead_960w.webp
     assets/games/pig-business_480w.webp  assets/games/pig-business_960w.webp
     assets/games/down-bros_480w.webp    assets/games/down-bros_960w.webp
-    assets/games/cult-classic_480w.webp     assets/games/cult-classic_960w.webp
+    assets/games/false-profits_480w.webp     assets/games/false-profits_960w.webp
 
 **Option B, any single file (PNG/JPG/WebP):** upload it, for example to
 `assets/games/final/sinners.png`, then in `js/data.js` change that game's
@@ -46,3 +46,6 @@ Withdrawal Gaming provider page exists, set `providerUrl`; it takes priority eve
 - V1: branch `v1-archive` (commit 895400a)
 
 To restore one, set Pages to deploy from that branch, or reset `main` to its commit.
+
+## Artwork masters
+`artwork-masters/` holds the supplied SNIFFERS, BRAINDEAD and FALSE PROFITS illustrations with the lettering area removed, so titles can be reset later. Provisional artwork, replaceable at any time.
